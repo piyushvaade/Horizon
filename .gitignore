@@ -1,0 +1,32 @@
+# Local environment files
+.env
+.env.local
+.env.*.local
+
+# Frontend dependencies, build outputs & caches
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Python / FastAPI backend (for teammate integration)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Test & coverage artifacts
+coverage/
+test-results/
+playwright-report/
+
+# Logs & OS/IDE temporary files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

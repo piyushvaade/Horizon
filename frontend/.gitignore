@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+dist-ssr/
+
+# Local environment overrides (retain .env.example in VCS)
+.env
+.env.local
+.env.*.local
+
+# TypeScript & bundler caches
+*.tsbuildinfo
+.vite/
+
+# Test & coverage artifacts
+coverage/
+test-results/
+playwright-report/
+
+# Logs & OS/editor temporary files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
