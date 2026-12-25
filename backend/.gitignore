@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[codz]
+*$py.class
+*.egg-info/
+.Python
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Caches & test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+
+# IDE
+.vscode/
+.idea/

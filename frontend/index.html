@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Horizon — Financial Clarity. Shared Confidence.</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('horizon_theme');
+          if (t === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.classList.add('dark');
+          }
+          var l = localStorage.getItem('horizon_language');
+          if (l === 'en' || l === 'hi' || l === 'mr') {
+            document.documentElement.lang = l;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[var(--horizon-ivory)] text-[var(--horizon-ink)] antialiased">
     <div id="root"></div>

@@ -29,6 +29,8 @@ export const ROUTES = {
     LOAN_AFFORDABILITY: '/owner/loan-affordability',
     SHARING: '/owner/sharing',
     REQUESTS: '/owner/requests',
+    APPLICATIONS: '/owner/applications',
+    MESSAGES: '/owner/messages',
     ASSISTANT: '/owner/assistant',
   },
   LENDER: {
@@ -40,6 +42,8 @@ export const ROUTES = {
     DEBT: '/lender/debt',
     CREDIT_ASSESSMENT: '/lender/credit-assessment',
     REQUESTS: '/lender/requests',
+    APPLICATIONS: '/lender/applications',
+    MESSAGES: '/lender/messages',
     ASSISTANT: '/lender/assistant',
   },
 } as const;
@@ -172,6 +176,28 @@ export const OWNER_ROUTES: NavRouteConfig[] = [
     icon: MessageSquareMore,
   },
   {
+    id: 'owner-applications',
+    path: ROUTES.OWNER.APPLICATIONS,
+    role: 'owner',
+    title: 'My Loan Applications',
+    navLabel: 'Loan Applications',
+    mobileLabel: 'Applications',
+    description:
+      'Track application status, upload requested documents, and view loan terms.',
+    icon: FileText,
+  },
+  {
+    id: 'owner-messages',
+    path: ROUTES.OWNER.MESSAGES,
+    role: 'owner',
+    title: 'Messages',
+    navLabel: 'Messages',
+    mobileLabel: 'Messages',
+    description:
+      'Direct application-specific messaging with your assigned lender.',
+    icon: MessageSquareMore,
+  },
+  {
     id: 'owner-assistant',
     path: ROUTES.OWNER.ASSISTANT,
     role: 'owner',
@@ -260,6 +286,30 @@ export const LENDER_ROUTES: NavRouteConfig[] = [
     description:
       'Request additional financial disclosures or clarifications from Mr. Kulkarni.',
     icon: FileText,
+  },
+  {
+    id: 'lender-applications',
+    path: ROUTES.LENDER.APPLICATIONS,
+    role: 'lender',
+    title: 'Loan Applications',
+    navLabel: 'Loan Applications',
+    mobileLabel: 'Applications',
+    section: 'Underwriting & Workflow',
+    description:
+      'Review submitted applications, verify documents, and record decisions.',
+    icon: ClipboardCheck,
+  },
+  {
+    id: 'lender-messages',
+    path: ROUTES.LENDER.MESSAGES,
+    role: 'lender',
+    title: 'Messages',
+    navLabel: 'Messages',
+    mobileLabel: 'Messages',
+    section: 'Underwriting & Workflow',
+    description:
+      'Direct application-specific messaging with the business owner.',
+    icon: MessageSquareMore,
   },
   {
     id: 'lender-assistant',

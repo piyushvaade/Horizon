@@ -54,6 +54,14 @@ const OwnerRequestsPage = lazyNamed(
   () => import('./pages/owner/OwnerRequestsPage'),
   'OwnerRequestsPage',
 );
+const OwnerApplicationsPage = lazyNamed(
+  () => import('./pages/owner/OwnerApplicationsPage'),
+  'OwnerApplicationsPage',
+);
+const OwnerMessagesPage = lazyNamed(
+  () => import('./pages/owner/OwnerMessagesPage'),
+  'OwnerMessagesPage',
+);
 const OwnerAssistantPage = lazyNamed(
   () => import('./pages/owner/OwnerAssistantPage'),
   'OwnerAssistantPage',
@@ -86,6 +94,14 @@ const LenderCreditAssessmentPage = lazyNamed(
 const LenderRequestsPage = lazyNamed(
   () => import('./pages/lender/LenderRequestsPage'),
   'LenderRequestsPage',
+);
+const LenderApplicationsPage = lazyNamed(
+  () => import('./pages/lender/LenderApplicationsPage'),
+  'LenderApplicationsPage',
+);
+const LenderMessagesPage = lazyNamed(
+  () => import('./pages/lender/LenderMessagesPage'),
+  'LenderMessagesPage',
 );
 const LenderAssistantPage = lazyNamed(
   () => import('./pages/lender/LenderAssistantPage'),
@@ -141,6 +157,10 @@ export function App() {
                 <OwnerSharingPage />
               ) : route.path === ROUTES.OWNER.REQUESTS ? (
                 <OwnerRequestsPage />
+              ) : route.path === ROUTES.OWNER.APPLICATIONS ? (
+                <OwnerApplicationsPage />
+              ) : route.path === ROUTES.OWNER.MESSAGES ? (
+                <OwnerMessagesPage />
               ) : (
                 <OwnerAssistantPage />
               );
@@ -178,6 +198,10 @@ export function App() {
                 <LenderCreditAssessmentPage />
               ) : route.path === ROUTES.LENDER.REQUESTS ? (
                 <LenderRequestsPage />
+              ) : route.path === ROUTES.LENDER.APPLICATIONS ? (
+                <LenderApplicationsPage />
+              ) : route.path === ROUTES.LENDER.MESSAGES ? (
+                <LenderMessagesPage />
               ) : (
                 <LenderAssistantPage />
               );

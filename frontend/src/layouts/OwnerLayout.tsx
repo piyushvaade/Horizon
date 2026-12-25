@@ -12,10 +12,14 @@ import { usePortalSession } from '../hooks/usePortalSession';
 import { trapFocusOnTab } from '../utils/a11y';
 import { cn } from '../utils/cn';
 import { BrandMark } from '../components/navigation/BrandMark';
+import { useTranslation } from 'react-i18next';
+import { LanguageThemeControls } from '../components/common/LanguageThemeControls';
+import { NotificationBell } from '../components/lending/NotificationBell';
 import { RoleSwitcher } from '../components/navigation/RoleSwitcher';
 import { Badge, ErrorBoundary, ErrorState, RouteLoadingFallback } from '../components/ui';
 
 export function OwnerLayout() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const portalSession = usePortalSession('owner');
   const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
@@ -70,7 +74,7 @@ export function OwnerLayout() {
       </a>
 
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="fluid-gutter flex h-14 items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Link
@@ -84,7 +88,15 @@ export function OwnerLayout() {
             </Badge>
           </div>
 
-          <RoleSwitcher currentRole="owner" />
+          <div className="flex items-center gap-2">
+            <LanguageThemeControls />
+            <NotificationBell
+              role="owner"
+              applicationsRoute={ROUTES.OWNER.APPLICATIONS}
+              messagesRoute={ROUTES.OWNER.MESSAGES}
+            />
+            <RoleSwitcher currentRole="owner" />
+          </div>
         </div>
 
         {/* Tablet / Desktop Mobile-First Horizontal Sub-Navigation */}
@@ -110,7 +122,7 @@ export function OwnerLayout() {
                       }
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>{route.navLabel}</span>
+                      <span>{t(`nav.${route.id}`, route.navLabel)}</span>
                     </NavLink>
                   </li>
                 );
@@ -167,7 +179,7 @@ export function OwnerLayout() {
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate max-w-full">
-                    {route.mobileLabel ?? route.navLabel}
+                    {t(`nav.${route.id}`, route.mobileLabel ?? route.navLabel)}
                   </span>
                 </NavLink>
               </li>

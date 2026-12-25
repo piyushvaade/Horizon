@@ -12,10 +12,14 @@ import { usePortalSession } from '../hooks/usePortalSession';
 import { trapFocusOnTab } from '../utils/a11y';
 import { cn } from '../utils/cn';
 import { BrandMark } from '../components/navigation/BrandMark';
+import { useTranslation } from 'react-i18next';
+import { LanguageThemeControls } from '../components/common/LanguageThemeControls';
+import { NotificationBell } from '../components/lending/NotificationBell';
 import { RoleSwitcher } from '../components/navigation/RoleSwitcher';
 import { Badge, ErrorBoundary, ErrorState, RouteLoadingFallback } from '../components/ui';
 
 export function LenderLayout() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const portalSession = usePortalSession('lender');
   const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
@@ -88,7 +92,7 @@ export function LenderLayout() {
                       }
                     >
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{route.navLabel}</span>
+                      <span className="truncate">{t(`nav.${route.id}`, route.navLabel)}</span>
                     </NavLink>
                   </li>
                 );
@@ -188,7 +192,7 @@ export function LenderLayout() {
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white px-[clamp(16px,2vw,40px)]">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white px-[clamp(16px,2vw,40px)] dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               ref={drawerTriggerRef}
@@ -213,7 +217,15 @@ export function LenderLayout() {
             )}
           </div>
 
-          <RoleSwitcher currentRole="lender" />
+          <div className="flex items-center gap-2">
+            <LanguageThemeControls />
+            <NotificationBell
+              role="lender"
+              applicationsRoute={ROUTES.LENDER.APPLICATIONS}
+              messagesRoute={ROUTES.LENDER.MESSAGES}
+            />
+            <RoleSwitcher currentRole="lender" />
+          </div>
         </header>
 
         <main
