@@ -5,6 +5,7 @@ import {
   RefreshCw,
   TrendingDown,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { MonthlyRevenueLineChart } from '../../components/financial/MonthlyRevenueLineChart';
 import {
@@ -63,6 +64,7 @@ const FALLBACK_MONTH_OPTIONS = [
 ];
 
 export function OwnerRevenuePage() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<RevenueTab>('trend');
 
   // Sales decline state: fetched lazily only when decline tab becomes active
@@ -190,7 +192,7 @@ export function OwnerRevenuePage() {
   const monthlyColumns: DataTableColumn<MonthlySalePoint>[] = [
     {
       key: 'month',
-      header: 'Month',
+      header: t('revenue.colMonth'),
       render: (row) => (
         <span className="font-medium text-slate-900 whitespace-nowrap">
           {formatMonthLabel(row.month)}
@@ -199,7 +201,7 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'revenue',
-      header: 'Invoiced Revenue',
+      header: t('revenue.colRevenue'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay value={row.revenue} className="text-slate-900" />
@@ -207,7 +209,7 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'growth_percent',
-      header: 'MoM Growth',
+      header: t('revenue.colMomGrowth'),
       align: 'right',
       render: (row) => {
         if (row.growth_percent === null || row.growth_percent === undefined) {
@@ -228,7 +230,7 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'highlight',
-      header: 'Period Flag',
+      header: t('revenue.colFlag'),
       render: (row) => {
         if (row.month === '2026-06' || row.month === '2026-07') {
           return <Badge tone="danger">Jun–Jul Contraction</Badge>;
@@ -244,7 +246,7 @@ export function OwnerRevenuePage() {
   const comparisonColumns: DataTableColumn<MonthlyComparisonPoint>[] = [
     {
       key: 'month',
-      header: 'Month',
+      header: t('revenue.colMonth'),
       render: (row) => (
         <span className="font-medium text-slate-900 whitespace-nowrap">
           {formatMonthLabel(row.month)}
@@ -253,7 +255,7 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'previous_month_revenue',
-      header: 'Prior Month',
+      header: t('revenue.colPriorMonth'),
       align: 'right',
       render: (row) =>
         row.previous_month_revenue !== null &&
@@ -265,13 +267,13 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'revenue',
-      header: 'Current Month',
+      header: t('revenue.colCurrentMonth'),
       align: 'right',
       render: (row) => <CurrencyDisplay value={row.revenue} />,
     },
     {
       key: 'change_amount',
-      header: 'Variance (INR)',
+      header: t('revenue.colVarianceInr'),
       align: 'right',
       render: (row) =>
         row.change_amount !== null && row.change_amount !== undefined ? (
@@ -287,7 +289,7 @@ export function OwnerRevenuePage() {
     },
     {
       key: 'change_percent',
-      header: 'Variance %',
+      header: t('revenue.colVariancePct'),
       align: 'right',
       render: (row) => (
         <span
@@ -393,9 +395,9 @@ export function OwnerRevenuePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Revenue Performance & Variance"
-        description="12-month invoiced sales trend, month-over-month growth, and evidence-backed sales decline diagnostics."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerRevenue.title')}
+        description={t('pages.ownerRevenue.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={reportingRange}
         actions={
@@ -547,7 +549,7 @@ export function OwnerRevenuePage() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
                 <Select
-                  label="Compare from month"
+                  label={t('revenue.compareFrom')}
                   value={draftFromMonth}
                   onChange={(event) => {
                     setDraftFromMonth(event.target.value);
@@ -556,7 +558,7 @@ export function OwnerRevenuePage() {
                   options={monthOptions}
                 />
                 <Select
-                  label="Compare to month"
+                  label={t('revenue.compareTo')}
                   value={draftToMonth}
                   onChange={(event) => {
                     setDraftToMonth(event.target.value);
@@ -653,7 +655,7 @@ export function OwnerRevenuePage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Evidence-Based Findings</CardTitle>
+                    <CardTitle>{t('revenue.findingsTitle')}</CardTitle>
                     <CardDescription>
                       Quantitative observations directly from backend accounting records
                     </CardDescription>
@@ -702,7 +704,7 @@ export function OwnerRevenuePage() {
 
                 <Card>
                   <CardHeader>
-                    <CardTitle>Source References</CardTitle>
+                    <CardTitle>{t('revenue.sourcesTitle')}</CardTitle>
                     <CardDescription>
                       Accounting voucher sources cited by the backend
                     </CardDescription>

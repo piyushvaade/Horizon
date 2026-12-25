@@ -7,6 +7,7 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { PORTAL_PROFILES, PROJECT_CONTEXT, type UserRole } from '../../config/routes';
 import { getAuthState, subscribeSessionReset } from '../../services/authApi';
 import { sendChatMessage } from '../../services/chatApi';
@@ -46,6 +47,7 @@ export function ChatAssistant({
   emptyTitle,
   emptyDescription,
 }: ChatAssistantProps) {
+  const { t } = useTranslation();
   const [sessionId, setSessionId] = useState<string | null>(() =>
     sessionContext.getRoleSessionId(role),
   );
@@ -341,11 +343,11 @@ export function ChatAssistant({
     : PROJECT_CONTEXT.reportingPeriod;
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col gap-4 min-h-[540px] lg:h-[calc(100dvh-12rem)]">
       <PageHeader
         title={title}
         description={description}
-        contextLabel={`${profile.label} · ${profile.userName}`}
+        contextLabel={`${isLender ? t('common.lenderPortal') : t('common.ownerPortal')} · ${profile.userName}`}
         contextTone={isLender ? 'lender' : 'owner'}
         reportingPeriod={reportingRange}
         actions={
@@ -358,7 +360,7 @@ export function ChatAssistant({
                 onClick={handleClearConversation}
                 leftIcon={<Trash2 className="h-3.5 w-3.5" />}
               >
-                Clear Chat
+                {t('chat.clearChat')}
               </Button>
             )}
           </>
@@ -390,17 +392,15 @@ export function ChatAssistant({
         />
       )}
 
-      <Card padding="none" className="flex flex-col overflow-hidden">
+      <Card padding="none" className="flex-1 min-h-0 flex flex-col overflow-hidden">
         {/* Suggested Questions Bar */}
         <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="text-xs font-semibold text-slate-700">
-              Suggested Questions
+              {t('chat.suggestedQuestions')}
             </span>
             <Badge tone={isLender ? 'lender' : 'owner'}>
-              {isLender
-                ? 'Scoped to Authorized Disclosures'
-                : 'Owner Ledger Scope'}
+              {isLender ? t('chat.lenderScope') : t('chat.ownerScope')}
             </Badge>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -419,19 +419,19 @@ export function ChatAssistant({
         </div>
 
         {/* Conversation Message List */}
-        <div className="relative">
+        <div className="relative flex-1 min-h-0 flex flex-col">
           <div
             ref={scrollContainerRef}
             onScroll={handleScroll}
             role="log"
             aria-live="polite"
             aria-label={`${profile.label} AI conversation history`}
-            className="min-h-[360px] h-[clamp(380px,54vh,640px)] overflow-y-auto px-4 sm:px-5 py-5 space-y-5 bg-slate-50/40"
+            className="flex-1 min-h-[260px] overflow-y-auto px-4 sm:px-5 py-5 space-y-5 bg-slate-50/40"
           >
             {sessionLoading ? (
               <EmptyState
                 icon={<Bot className="h-5 w-5" aria-hidden="true" />}
-                title="Initializing role-isolated session..."
+                title={t('chat.initializing')}
                 description="Connecting to the backend session endpoint."
               />
             ) : turns.length === 0 ? (
@@ -505,11 +505,7 @@ export function ChatAssistant({
               disabled={sessionLoading || !sessionId}
               onChange={(event) => setInputValue(event.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={
-                isLender
-                  ? 'Ask about authorized revenue, customer risk, debt, or missing disclosures... (Enter to send, Shift+Enter for new line)'
-                  : 'Ask about receivables, June–July sales, cash flow, or the INR 45L machine loan... (Enter to send, Shift+Enter for new line)'
-              }
+              placeholder={t('chat.placeholder')}
               className="w-full flex-1 resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[var(--portal-accent)] focus-visible:ring-2 focus-visible:ring-[var(--portal-accent)]/25 disabled:bg-slate-50"
             />
             <Button
@@ -520,12 +516,11 @@ export function ChatAssistant({
               leftIcon={<Send className="h-4 w-4" />}
               className="shrink-0"
             >
-              {isSending ? 'Sending...' : 'Send'}
+              {isSending ? t('common.loading') : t('common.send')}
             </Button>
           </div>
           <p className="mt-1.5 text-[11px] text-slate-500">
-            Backend-grounded responses only; Horizon never executes financial
-            calculations or accesses LLM APIs directly from the browser.
+            {t('chat.disclaimer')}
           </p>
         </form>
       </Card>

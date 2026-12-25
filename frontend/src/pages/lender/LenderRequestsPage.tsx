@@ -5,6 +5,7 @@ import {
   Plus,
   RefreshCw,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import {
   SHARING_CATEGORY_LIST,
@@ -41,6 +42,7 @@ function isValidCategory(value: string | null): value is SharingCategory {
 }
 
 export function LenderRequestsPage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialParamCategory = searchParams.get('category');
 
@@ -195,7 +197,7 @@ export function LenderRequestsPage() {
   const columns: DataTableColumn<DataRequestItem>[] = [
     {
       key: 'id',
-      header: 'Request ID',
+      header: t('requests.colRequestId'),
       width: '110px',
       render: (row) => (
         <span className="font-mono text-xs font-medium text-slate-700">
@@ -205,7 +207,7 @@ export function LenderRequestsPage() {
     },
     {
       key: 'category',
-      header: 'Requested Category',
+      header: t('requests.colCategory'),
       render: (row) => (
         <div>
           <p className="font-medium text-slate-900">
@@ -217,14 +219,14 @@ export function LenderRequestsPage() {
     },
     {
       key: 'reason',
-      header: 'Underwriting Reason',
+      header: t('requests.colReason'),
       render: (row) => (
         <p className="text-xs text-slate-700 max-w-md leading-5">{row.reason}</p>
       ),
     },
     {
       key: 'created_at',
-      header: 'Requested On',
+      header: t('requests.colRequestedOn'),
       render: (row) => (
         <span className="text-xs text-slate-600 whitespace-nowrap">
           {formatDisplayDate(row.created_at)}
@@ -233,14 +235,14 @@ export function LenderRequestsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('requests.colStatus'),
       render: (row) => (
         <DataRequestStatusBadge status={row.status} perspective="lender" />
       ),
     },
     {
       key: 'response_note',
-      header: 'Owner Response',
+      header: t('requests.colOwnerResponse'),
       render: (row) => (
         <div className="text-xs text-slate-600">
           {row.response_note ? (
@@ -258,9 +260,9 @@ export function LenderRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Information & Access Requests"
-        description="Request restricted financial disclosures from Mr. Kulkarni and track approval status across underwriting."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderRequests.title')}
+        description={t('pages.lenderRequests.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={PROJECT_CONTEXT.reportingPeriod}
         actions={
@@ -288,21 +290,21 @@ export function LenderRequestsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <MetricCard
-          label="Pending Requests"
+          label={t('requests.pending')}
           value={requestsQuery.data ? counts.pending : null}
           isLoading={requestsQuery.isLoading}
-          statusLabel={counts.pending > 0 ? 'Awaiting Owner' : undefined}
+          statusLabel={counts.pending > 0 ? t('requests.awaitingOwner') : undefined}
           statusTone={counts.pending > 0 ? 'warning' : 'neutral'}
         />
         <MetricCard
-          label="Approved Disclosures"
+          label={t('requests.approvedDisclosures')}
           value={requestsQuery.data ? counts.approved : null}
           isLoading={requestsQuery.isLoading}
-          statusLabel={counts.approved > 0 ? 'Unlocked' : undefined}
+          statusLabel={counts.approved > 0 ? t('requests.unlocked') : undefined}
           statusTone={counts.approved > 0 ? 'success' : 'neutral'}
         />
         <MetricCard
-          label="Declined Requests"
+          label={t('requests.declinedRequests')}
           value={requestsQuery.data ? counts.declined : null}
           isLoading={requestsQuery.isLoading}
         />
@@ -380,7 +382,7 @@ export function LenderRequestsPage() {
           className="space-y-4"
         >
           <Select
-            label="Disclosure Category"
+            label={t('requests.disclosureCategory')}
             value={selectedCategory}
             onChange={(event) => {
               setSelectedCategory(event.target.value as SharingCategory);

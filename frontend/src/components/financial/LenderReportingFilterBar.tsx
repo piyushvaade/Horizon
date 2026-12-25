@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ReportingQueryParams } from '../../types/api';
 import { Button, Card, Input } from '../ui';
 
@@ -15,6 +16,7 @@ export function LenderReportingFilterBar({
   onApply,
   disabled = false,
 }: LenderReportingFilterBarProps) {
+  const { t } = useTranslation();
   const [fromDate, setFromDate] = useState(appliedFilter.from_date ?? '');
   const [toDate, setToDate] = useState(appliedFilter.to_date ?? '');
   const [asOfDate, setAsOfDate] = useState(appliedFilter.as_of ?? '');
@@ -63,7 +65,7 @@ export function LenderReportingFilterBar({
               <div className="w-40">
                 <Input
                   type="date"
-                  label="From date"
+                  label={t('filters.fromDate')}
                   value={fromDate}
                   onChange={(e) => {
                     setFromDate(e.target.value);
@@ -74,7 +76,7 @@ export function LenderReportingFilterBar({
               <div className="w-40">
                 <Input
                   type="date"
-                  label="To date"
+                  label={t('filters.toDate')}
                   value={toDate}
                   onChange={(e) => {
                     setToDate(e.target.value);
@@ -87,7 +89,7 @@ export function LenderReportingFilterBar({
             <div className="w-44">
               <Input
                 type="date"
-                label="As-of reporting date"
+                label={t('filters.asOfDate')}
                 value={asOfDate}
                 onChange={(e) => {
                   setAsOfDate(e.target.value);
@@ -98,7 +100,7 @@ export function LenderReportingFilterBar({
           )}
 
           <Button type="submit" size="md" variant="secondary" disabled={disabled}>
-            Apply Filter
+            {t('filters.apply')}
           </Button>
           {hasApplied && (
             <Button
@@ -108,7 +110,7 @@ export function LenderReportingFilterBar({
               disabled={disabled}
               onClick={handleReset}
             >
-              Reset
+              {t('filters.reset')}
             </Button>
           )}
         </div>

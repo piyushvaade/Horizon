@@ -1,4 +1,5 @@
 import { Landmark } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { UserRole } from '../../config/routes';
 import type { SectionQueryState } from '../../hooks/useSectionQuery';
 import type { ExistingLoanFacility, ExistingLoansData } from '../../types/financial';
@@ -23,6 +24,7 @@ export function ExistingDebtSummary({
   query,
   role = 'owner',
 }: ExistingDebtSummaryProps) {
+  const { t } = useTranslation();
   const isLender = role === 'lender';
 
   const facilityColumns: DataTableColumn<ExistingLoanFacility>[] = [
@@ -75,16 +77,14 @@ export function ExistingDebtSummary({
     <section aria-label="Existing debt service summary" className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-slate-900">
-          {isLender
-            ? 'Existing Borrower Debt & Repayment History'
-            : 'Existing Debt Service Summary'}
+          {isLender ? t('debt.lenderTitle') : t('debt.ownerTitle')}
         </h2>
-        <Badge tone="neutral">Prior to Proposed Loan</Badge>
+        <Badge tone="neutral">{t('debt.priorBadge')}</Badge>
       </div>
 
       {query.isRestricted ? (
         <RestrictedDataCard
-          title="Existing Loan Obligations Restricted"
+          title={t('debt.restrictedTitle')}
           description={
             query.errorMessage ??
             'The owner has not shared existing loan obligation details.'
@@ -99,7 +99,7 @@ export function ExistingDebtSummary({
         />
       ) : query.isError ? (
         <ErrorState
-          title="Unable to load existing loans"
+          title={t('debt.errorTitle')}
           message={
             query.errorMessage ??
             'Existing loan balances could not be retrieved.'
@@ -110,7 +110,7 @@ export function ExistingDebtSummary({
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             <MetricCard
-              label="Opening Loan Balance"
+              label={t('debt.openingBalance')}
               value={query.data?.opening_loan_balance}
               isCurrency
               compactCurrency
@@ -123,7 +123,7 @@ export function ExistingDebtSummary({
               }
             />
             <MetricCard
-              label="Principal Repaid"
+              label={t('debt.principalRepaid')}
               value={query.data?.principal_repaid}
               isCurrency
               compactCurrency
@@ -135,7 +135,7 @@ export function ExistingDebtSummary({
               }
             />
             <MetricCard
-              label="Interest Paid"
+              label={t('debt.interestPaid')}
               value={query.data?.interest_paid}
               isCurrency
               compactCurrency
@@ -147,7 +147,7 @@ export function ExistingDebtSummary({
               }
             />
             <MetricCard
-              label="Remaining Loan Balance"
+              label={t('debt.remainingBalance')}
               value={query.data?.remaining_loan_balance}
               isCurrency
               compactCurrency
@@ -159,11 +159,11 @@ export function ExistingDebtSummary({
               }
             />
             <MetricCard
-              label="Existing Monthly Debt Service"
+              label={t('debt.monthlyService')}
               value={query.data?.average_monthly_debt_service}
               isCurrency
               isLoading={query.isLoading}
-              helperText="Current monthly EMI commitment"
+              helperText={t('debt.monthlyHelper')}
             />
           </div>
 

@@ -21,7 +21,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'bg-white border border-slate-200 rounded-xl',
+        'bg-white border border-slate-200/85 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
         paddingClasses[padding],
         className,
       )}

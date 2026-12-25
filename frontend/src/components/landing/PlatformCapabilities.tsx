@@ -6,8 +6,10 @@ import {
   Receipt,
   ShieldCheck,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export function PlatformCapabilities() {
+  const { t } = useTranslation();
   return (
     <section
       id="platform"
@@ -16,17 +18,16 @@ export function PlatformCapabilities() {
     >
       <div className="max-w-3xl space-y-3 mb-10 sm:mb-12">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-emerald)]">
-          Platform Capabilities
+          {t('landing.platformEyebrow')}
         </p>
         <h2
           id="platform-heading"
           className="section-heading font-semibold text-[var(--horizon-ink)]"
         >
-          Financial intelligence built for real businesses.
+          {t('landing.platformTitle')}
         </h2>
         <p className="fluid-body text-[var(--horizon-muted)] max-w-[58ch]">
-          Understand performance, uncover opportunities and make financial
-          decisions using structured accounting data.
+          {t('landing.platformSubtitle')}
         </p>
       </div>
 
@@ -39,11 +40,10 @@ export function PlatformCapabilities() {
               <BarChart3 className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="text-xl font-semibold text-[var(--horizon-ink)]">
-              Financial intelligence
+              {t('landing.cap1Title')}
             </h3>
             <p className="text-sm sm:text-base text-[var(--horizon-muted)] leading-relaxed max-w-[46ch]">
-              Understand revenue, expenses and cash movements from structured
-              accounting ledgers without spreadsheet reconciliation.
+              {t('landing.cap1Desc')}
             </p>
           </div>
 

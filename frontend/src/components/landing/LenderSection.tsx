@@ -1,18 +1,20 @@
 import { ArrowRight, CheckCircle2, Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 
 const LENDER_CAPABILITIES = [
-  'Revenue stability.',
-  'Customer concentration.',
-  'Receivables risk.',
-  'Existing debt obligations.',
-  'Repayment capacity.',
-  'Credit assessment.',
-  'Requests for additional information.',
+  'landing.lenderBullet1',
+  'landing.lenderBullet2',
+  'landing.lenderBullet3',
+  'landing.lenderBullet4',
+  'landing.lenderBullet5',
+  'landing.lenderBullet6',
+  'landing.lenderBullet7',
 ] as const;
 
 export function LenderSection() {
+  const { t } = useTranslation();
   return (
     <section
       id="lenders"
@@ -23,30 +25,29 @@ export function LenderSection() {
         {/* Left: Text & Capabilities */}
         <div className="lg:col-span-5 space-y-5 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-mint)]">
-            For Lenders &amp; Underwriters
+            {t('landing.lenderEyebrow')}
           </p>
           <h2
             id="lenders-heading"
             className="section-heading font-semibold text-white"
           >
-            Evaluate businesses with greater clarity.
+            {t('landing.lenderTitle')}
           </h2>
           <p className="fluid-body text-[var(--horizon-mint)]/85 max-w-[48ch]">
-            Review financial performance, customer exposure and repayment
-            capacity using evidence-based business analysis.
+            {t('landing.lenderSubtitle')}
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-1">
-            {LENDER_CAPABILITIES.map((item) => (
+            {LENDER_CAPABILITIES.map((key) => (
               <li
-                key={item}
+                key={key}
                 className="flex items-center gap-2.5 text-sm text-[var(--horizon-mint)]"
               >
                 <CheckCircle2
                   className="h-4 w-4 shrink-0 text-[var(--horizon-emerald)]"
                   aria-hidden="true"
                 />
-                <span>{item}</span>
+                <span>{t(key)}</span>
               </li>
             ))}
           </ul>
@@ -56,7 +57,7 @@ export function LenderSection() {
               to={ROUTES.LOGIN}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--horizon-mint)] px-5 text-sm font-semibold text-[var(--horizon-deep)] hover:bg-white transition-colors"
             >
-              <span>Explore lending workspace</span>
+              <span>{t('landing.lenderCta')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

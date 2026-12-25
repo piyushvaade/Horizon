@@ -74,7 +74,7 @@ export function OwnerLayout() {
       </a>
 
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <header className="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-sm shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-slate-800 dark:bg-slate-900">
         <div className="fluid-gutter flex h-14 items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Link
@@ -84,7 +84,7 @@ export function OwnerLayout() {
               <BrandMark subtitle={PROJECT_CONTEXT.businessName} />
             </Link>
             <Badge tone="owner" className="hidden sm:inline-flex">
-              {profile.label} · {profile.userName}
+              {t('common.ownerPortal')} · {profile.userName}
             </Badge>
           </div>
 

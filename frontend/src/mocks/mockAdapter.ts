@@ -458,19 +458,22 @@ export function dispatchMockRequest(req: MockDispatchRequest): MockDispatchRespo
         : undefined;
 
     const sorted = [...DEMO_RECEIVABLES.customers].sort(
-      (a, b) => b.total_invoiced - a.total_invoiced,
+      (a, b) => (b.total_invoiced ?? 0) - (a.total_invoiced ?? 0),
     );
     const sliced = topN ? sorted.slice(0, topN) : sorted;
 
-    const customers = sliced.map((cust, index) => ({
-      display_name: identitiesShared
-        ? cust.customer_name
-        : `Customer ${String.fromCharCode(65 + index)}`,
-      revenue: cust.total_invoiced,
-      revenue_share_percent: Number(
-        ((cust.total_invoiced / totalRev) * 100).toFixed(2),
-      ),
-    }));
+    const customers = sliced.map((cust, index) => {
+      const revenue = cust.total_invoiced ?? 0;
+      return {
+        display_name: identitiesShared
+          ? cust.customer_name
+          : `Customer ${String.fromCharCode(65 + index)}`,
+        revenue,
+        revenue_share_percent: Number(
+          ((revenue / totalRev) * 100).toFixed(2),
+        ),
+      };
+    });
 
     const data: CustomerConcentrationData = {
       top_3_share_percent: 68.25,

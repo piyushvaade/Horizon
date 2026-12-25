@@ -1,18 +1,19 @@
 import { Lock, ShieldCheck, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { BrandMark } from '../navigation/BrandMark';
 
 export function AuthVisual() {
+  const { t } = useTranslation();
   return (
     <div className="w-full max-w-xl space-y-8 text-white">
       <BrandMark tone="inverse" subtitle="SME Financial Intelligence" />
 
       <div className="space-y-3">
         <h2 className="section-heading font-semibold text-white">
-          Financial clarity for every decision.
+          {t('login.visualHeadline')}
         </h2>
         <p className="fluid-body text-[var(--horizon-mint)]/85 max-w-[44ch]">
-          Connect business intelligence with evidence-based lending in one
-          unified platform.
+          {t('login.visualSubtitle')}
         </p>
       </div>
 

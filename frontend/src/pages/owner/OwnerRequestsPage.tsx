@@ -6,6 +6,7 @@ import {
   RefreshCw,
   X,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   SHARING_CATEGORY_META,
   getSharingCategoryLabel,
@@ -40,6 +41,7 @@ import {
 } from '../../components/ui';
 
 export function OwnerRequestsPage() {
+  const { t } = useTranslation();
   const [confirmTarget, setConfirmTarget] = useState<{
     request: DataRequestItem;
     decision: DataRequestDecision;
@@ -138,9 +140,9 @@ export function OwnerRequestsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Incoming Lender Requests"
-        description={`Review, approve, or decline financial disclosure requests from ${PROJECT_CONTEXT.lenderName}. Approving a request automatically grants lender access to that category.`}
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerRequests.title')}
+        description={t('pages.ownerRequests.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={PROJECT_CONTEXT.reportingPeriod}
         actions={
@@ -158,14 +160,14 @@ export function OwnerRequestsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <MetricCard
-          label="Pending Requests"
+          label={t('requests.pending')}
           value={requestsQuery.data ? pendingRequests.length : null}
           isLoading={requestsQuery.isLoading}
-          statusLabel={pendingRequests.length > 0 ? 'Needs Decision' : undefined}
+          statusLabel={pendingRequests.length > 0 ? t('requests.needsDecision') : undefined}
           statusTone={pendingRequests.length > 0 ? 'warning' : 'neutral'}
         />
         <MetricCard
-          label="Approved"
+          label={t('requests.approved')}
           value={
             requestsQuery.data
               ? requests.filter((r) => r.status === 'approved').length
@@ -174,7 +176,7 @@ export function OwnerRequestsPage() {
           isLoading={requestsQuery.isLoading}
         />
         <MetricCard
-          label="Declined"
+          label={t('requests.declined')}
           value={
             requestsQuery.data
               ? requests.filter((r) => r.status === 'declined').length
@@ -389,7 +391,7 @@ export function OwnerRequestsPage() {
             </div>
 
             <Input
-              label="Optional response note for lender"
+              label={t('requests.optionalNote')}
               value={responseNote}
               onChange={(event) => setResponseNote(event.target.value)}
               placeholder={

@@ -1,4 +1,4 @@
-# Horizon — MySQL Database Setup & Tally Import Guide (Phase 3)
+# MySQL Database Setup & Tally Import Guide
 
 ## 1. Prerequisites
 - MySQL 8.x running locally (e.g. `localhost:3306`)
@@ -23,7 +23,7 @@ From `Horizon/backend/`:
 The importer is transactional (rolls back on any error) and idempotent by `(business_id, file_sha256)`. Re-running on an already imported file skips re-insertion and runs a full parsed-vs-stored verification report. Attempting to import a different file over an existing business dataset raises `DatasetConflictError` instead of silently overwriting.
 
 ```powershell
-cd C:\Users\omwag\.gemini\antigravity\scratch\Horizon\backend
+cd backend
 .\.venv\Scripts\python.exe scripts\import_tally_xml.py ..\data\shree_ganesh_polymers_tally.xml
 ```
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { RefreshCw, Wallet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   CartesianGrid,
   Line,
@@ -80,6 +81,7 @@ function NetCashTooltip({
 }
 
 export function OwnerCashFlowPage() {
+  const { t } = useTranslation();
   useEffect(() => {
     document.title = `Cash Flow & Liquidity · Owner Portal | ${PROJECT_CONTEXT.platformName}`;
   }, []);
@@ -116,14 +118,14 @@ export function OwnerCashFlowPage() {
   const expenseColumns: DataTableColumn<ExpenseCategoryItem>[] = [
     {
       key: 'category',
-      header: 'Expense Category',
+      header: t('cashFlow.expenseCategory'),
       render: (row) => (
         <span className="font-medium text-slate-900">{row.category}</span>
       ),
     },
     {
       key: 'amount',
-      header: 'Amount (INR)',
+      header: t('cashFlow.amountInr'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay value={row.amount} className="text-slate-900" />
@@ -131,7 +133,7 @@ export function OwnerCashFlowPage() {
     },
     {
       key: 'share_percent',
-      header: 'Share %',
+      header: t('cashFlow.sharePct'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums text-slate-600">
@@ -146,7 +148,7 @@ export function OwnerCashFlowPage() {
   const supplierColumns: DataTableColumn<PayableSupplier>[] = [
     {
       key: 'supplier_name',
-      header: 'Supplier',
+      header: t('cashFlow.colSupplier'),
       render: (row) => (
         <div>
           <p className="font-medium text-slate-900">{row.supplier_name}</p>
@@ -156,19 +158,19 @@ export function OwnerCashFlowPage() {
     },
     {
       key: 'total_billed',
-      header: 'Total Billed',
+      header: t('cashFlow.colTotalBilled'),
       align: 'right',
       render: (row) => <CurrencyDisplay value={row.total_billed} />,
     },
     {
       key: 'total_paid',
-      header: 'Paid',
+      header: t('cashFlow.colPaid'),
       align: 'right',
       render: (row) => <CurrencyDisplay value={row.total_paid} />,
     },
     {
       key: 'outstanding',
-      header: 'Outstanding',
+      header: t('cashFlow.colOutstanding'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay
@@ -179,7 +181,7 @@ export function OwnerCashFlowPage() {
     },
     {
       key: 'oldest_unpaid_days',
-      header: 'Oldest Bill Age',
+      header: t('cashFlow.colOldestBill'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums text-slate-700 whitespace-nowrap">
@@ -191,7 +193,7 @@ export function OwnerCashFlowPage() {
     },
     {
       key: 'unpaid_bill_count',
-      header: 'Unpaid Bills',
+      header: t('cashFlow.colUnpaidBills'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums text-slate-700">
@@ -204,9 +206,9 @@ export function OwnerCashFlowPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Cash Flow, Expenses & Payables"
-        description="Cash inflows, outflows, opening and closing cash balances, operating expenses, and supplier obligations."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerCashFlow.title')}
+        description={t('pages.ownerCashFlow.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={reportingRange}
         actions={
@@ -247,7 +249,7 @@ export function OwnerCashFlowPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricCard
-              label="Opening Cash Balance"
+              label={t('cashFlow.openingBalance')}
               value={cashFlow.data?.opening_balance}
               isCurrency
               compactCurrency
@@ -261,7 +263,7 @@ export function OwnerCashFlowPage() {
               reportingDate={activeMetadata?.period_start}
             />
             <MetricCard
-              label="Closing Cash Balance"
+              label={t('cashFlow.closingBalance')}
               value={cashFlow.data?.closing_balance}
               isCurrency
               compactCurrency
@@ -275,7 +277,7 @@ export function OwnerCashFlowPage() {
               reportingDate={activeMetadata?.period_end}
             />
             <MetricCard
-              label="Total Cash Inflow"
+              label={t('cashFlow.totalInflow')}
               value={cashFlow.data?.total_inflow}
               isCurrency
               compactCurrency
@@ -287,7 +289,7 @@ export function OwnerCashFlowPage() {
               }
             />
             <MetricCard
-              label="Total Cash Outflow"
+              label={t('cashFlow.totalOutflow')}
               value={cashFlow.data?.total_outflow}
               isCurrency
               compactCurrency
@@ -402,7 +404,7 @@ export function OwnerCashFlowPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Operating Expense Category Breakdown
+              {t('cashFlow.expenseTitle')}
             </h2>
             <p className="text-xs text-slate-500">
               Ledger-classified operating costs returned by the backend
@@ -452,7 +454,7 @@ export function OwnerCashFlowPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Supplier Outstanding Summary (Payables)
+              {t('cashFlow.payablesTitle')}
             </h2>
             <p className="text-xs text-slate-500">
               Unpaid supplier bills and purchase obligations
@@ -491,8 +493,16 @@ export function OwnerCashFlowPage() {
             data={payables.data?.suppliers ?? []}
             getRowKey={(row) => row.supplier_id}
             isLoading={payables.isLoading}
-            emptyTitle="No open supplier payables"
-            emptyDescription="No unpaid supplier balances were returned for this period."
+            emptyTitle={
+              (payables.data?.total_payables ?? 0) > 0
+                ? 'Itemized supplier breakdown unavailable'
+                : 'No open supplier payables'
+            }
+            emptyDescription={
+              (payables.data?.total_payables ?? 0) > 0
+                ? 'Aggregate ledger payables are shown above; individual supplier-level bills were not returned by this endpoint.'
+                : 'No unpaid supplier balances were returned for this period.'
+            }
           />
         )}
       </section>
@@ -500,7 +510,7 @@ export function OwnerCashFlowPage() {
       {/* Reporting Period & Financial Assumptions */}
       <Card>
         <CardHeader>
-          <CardTitle>Reporting Period &amp; Financial Basis</CardTitle>
+          <CardTitle>{t('cashFlow.basisTitle')}</CardTitle>
           <CardDescription>
             Accounting conventions applied to cash flow and expense displays
           </CardDescription>

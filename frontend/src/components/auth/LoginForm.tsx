@@ -7,6 +7,7 @@ import {
   EyeOff,
   KeyRound,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { PORTAL_PROFILES, ROUTES } from '../../config/routes';
 import {
@@ -16,6 +17,7 @@ import {
   type DemoAccountDescriptor,
 } from '../../services/authApi';
 import { isApiError } from '../../types/api';
+import { LanguageThemeControls } from '../common/LanguageThemeControls';
 import { BrandMark } from '../navigation/BrandMark';
 import { Button, Input } from '../ui';
 
@@ -26,6 +28,7 @@ interface LocationRedirectState {
 }
 
 export function LoginForm() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectState = location.state as LocationRedirectState | null;
@@ -156,21 +159,24 @@ export function LoginForm() {
           <BrandMark tone="forest" />
         </Link>
 
-        <Link
-          to={ROUTES.HOME}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--horizon-muted)] hover:text-[var(--horizon-ink)] transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to homepage</span>
-        </Link>
+        <div className="flex items-center gap-3">
+          <LanguageThemeControls />
+          <Link
+            to={ROUTES.HOME}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--horizon-muted)] hover:text-[var(--horizon-ink)] transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t('login.backHome')}</span>
+          </Link>
+        </div>
       </div>
 
       <div className="space-y-1.5">
         <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--horizon-ink)]">
-          Welcome back.
+          {t('login.title')}
         </h1>
         <p className="text-sm text-[var(--horizon-muted)]">
-          Sign in to your Horizon workspace.
+          {t('login.subtitle')}
         </p>
       </div>
 
@@ -199,7 +205,7 @@ export function LoginForm() {
           type="email"
           name="email"
           autoComplete="email"
-          label="Email address"
+          label={t('login.email')}
           placeholder="you@horizon.example"
           value={email}
           error={emailError ?? undefined}
@@ -215,7 +221,7 @@ export function LoginForm() {
           type={showPassword ? 'text' : 'password'}
           name="password"
           autoComplete="current-password"
-          label="Password"
+          label={t('login.password')}
           placeholder="Enter your password"
           value={password}
           error={passwordError ?? undefined}
@@ -251,7 +257,7 @@ export function LoginForm() {
           rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
           className="bg-[var(--horizon-forest)] hover:bg-[var(--horizon-deep)]"
         >
-          {isSubmitting ? 'Signing in...' : 'Sign in'}
+          {isSubmitting ? t('login.signingIn') : t('login.signIn')}
         </Button>
       </form>
 

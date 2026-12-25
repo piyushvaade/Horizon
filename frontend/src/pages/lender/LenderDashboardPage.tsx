@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { LenderReportingFilterBar } from '../../components/financial/LenderReportingFilterBar';
@@ -51,6 +52,7 @@ const FIELD_LABEL_MAP: Record<string, { label: string; category: string }> = {
 };
 
 export function LenderDashboardPage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
 
   useEffect(() => {
@@ -104,9 +106,9 @@ export function LenderDashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Credit Underwriting Overview"
-        description="Borrower facility summary, authorized financial indicators, and disclosure boundaries for credit review."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('lenderDash.title')}
+        description={t('lenderDash.description')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={
@@ -119,7 +121,7 @@ export function LenderDashboardPage() {
               disabled={overview.isLoading}
               leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
             >
-              Refresh
+              {t('common.refresh')}
             </Button>
           </>
         }
@@ -180,7 +182,7 @@ export function LenderDashboardPage() {
               <div className="flex flex-wrap items-center gap-4 lg:text-right">
                 <div className="rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5">
                   <p className="text-[11px] font-medium uppercase tracking-wide text-blue-900">
-                    Requested Facility
+                    {t('lenderDash.requestedFacility')}
                   </p>
                   <p className="mt-0.5 text-lg font-semibold text-blue-950">
                     {data?.requested_loan_amount !== undefined &&
@@ -199,7 +201,7 @@ export function LenderDashboardPage() {
           <section aria-label="Authorized financial indicators">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <MetricCard
-                label="Annual Revenue"
+                label={t('lenderDash.annualRevenue')}
                 value={data?.annual_revenue}
                 isCurrency
                 compactCurrency
@@ -217,7 +219,7 @@ export function LenderDashboardPage() {
               />
 
               <MetricCard
-                label="Outstanding Receivables"
+                label={t('lenderDash.outstandingReceivables')}
                 value={data?.total_receivables}
                 isCurrency
                 compactCurrency
@@ -239,7 +241,7 @@ export function LenderDashboardPage() {
               />
 
               <MetricCard
-                label="Existing Debt"
+                label={t('lenderDash.existingDebt')}
                 value={data?.existing_debt}
                 isCurrency
                 compactCurrency
@@ -257,7 +259,7 @@ export function LenderDashboardPage() {
               />
 
               <MetricCard
-                label="Estimated Repayment Coverage"
+                label={t('lenderDash.repaymentCoverage')}
                 value={
                   isFieldRestricted('estimated_dscr', 'cash_flow_summary')
                     ? undefined

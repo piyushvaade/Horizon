@@ -8,6 +8,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   SHARING_CATEGORY_LIST,
   SHARING_CATEGORY_META,
@@ -51,6 +52,7 @@ function buildUniformPermissions(value: boolean): SharingPermissions {
 }
 
 export function OwnerSharingPage() {
+  const { t } = useTranslation();
   const [draftPermissions, setDraftPermissions] =
     useState<SharingPermissions | null>(null);
   const [previewData, setPreviewData] = useState<SharingPreviewData | null>(null);
@@ -237,9 +239,9 @@ export function OwnerSharingPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Data Sharing Controls"
-        description="Manage exactly which Shree Ganesh Polymers financial categories Ms. Iyer can inspect during credit underwriting."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerSharing.title')}
+        description={t('pages.ownerSharing.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={PROJECT_CONTEXT.reportingPeriod}
         actions={
@@ -411,7 +413,7 @@ export function OwnerSharingPage() {
             <div className="lg:col-span-5 space-y-4">
               <Card>
                 <CardHeader>
-                  <CardTitle>Review &amp; Apply Policy</CardTitle>
+                  <CardTitle>{t('sharing.reviewTitle')}</CardTitle>
                   <CardDescription>
                     Preview Ms. Iyer&apos;s exact access scope before persisting
                   </CardDescription>
@@ -476,7 +478,7 @@ export function OwnerSharingPage() {
                       )
                     }
                   >
-                    <CardTitle>Lender Access Preview</CardTitle>
+                    <CardTitle>{t('sharing.previewTitle')}</CardTitle>
                     <CardDescription>{previewData.summary_note}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4 text-xs">

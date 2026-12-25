@@ -125,10 +125,10 @@ describe('Part A & B: Formatting, null safety, and route configuration', () => {
     assert.equal(formatSignedPercent(null, 'Baseline'), 'Baseline');
   });
 
-  it('defines all 8 owner routes and 8 lender routes with distinct role scopes', () => {
+  it('defines all 10 owner routes and 10 lender routes with distinct role scopes', () => {
     const { OWNER_ROUTES, LENDER_ROUTES, getRouteMeta } = mods.routesConfig;
-    assert.equal(OWNER_ROUTES.length, 8);
-    assert.equal(LENDER_ROUTES.length, 8);
+    assert.equal(OWNER_ROUTES.length, 10);
+    assert.equal(LENDER_ROUTES.length, 10);
     assert.equal(getRouteMeta('/owner/dashboard')?.role, 'owner');
     assert.equal(getRouteMeta('/lender/credit-assessment')?.role, 'lender');
     assert.equal(getRouteMeta('/does-not-exist'), undefined);

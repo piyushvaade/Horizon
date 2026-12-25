@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 
 export function FinalCTASection() {
+  const { t } = useTranslation();
   return (
     <section
       aria-labelledby="final-cta-heading"
@@ -14,11 +16,10 @@ export function FinalCTASection() {
             id="final-cta-heading"
             className="section-heading font-semibold text-white"
           >
-            Financial clarity starts here.
+            {t('landing.ctaTitle')}
           </h2>
           <p className="fluid-body text-[var(--horizon-mint)]/85 max-w-[50ch]">
-            Connect business intelligence with better-informed funding and
-            lending decisions.
+            {t('landing.ctaSubtitle')}
           </p>
         </div>
 
@@ -27,7 +28,7 @@ export function FinalCTASection() {
             to={ROUTES.LOGIN}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-[var(--horizon-deep)] hover:bg-[var(--horizon-mint)] transition-colors"
           >
-            <span>Get started with Horizon</span>
+            <span>{t('landing.ctaButton')}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

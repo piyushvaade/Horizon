@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { ExistingDebtSummary } from '../../components/financial/ExistingDebtSummary';
 import { LoanScenarioWorkbench } from '../../components/financial/LoanScenarioWorkbench';
@@ -11,6 +12,7 @@ import type { ResponseMetadata } from '../../types/api';
 import { formatReportingRange } from '../../utils/format';
 
 export function OwnerLoanAffordabilityPage() {
+  const { t } = useTranslation();
   const [assessmentMetadata, setAssessmentMetadata] =
     useState<ResponseMetadata | null>(null);
 
@@ -32,9 +34,9 @@ export function OwnerLoanAffordabilityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Loan Affordability & Debt Service"
-        description="Review existing loan commitments and run backend serviceability analysis for the proposed INR 45,00,000 moulding machine facility."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerLoanAffordability.title')}
+        description={t('pages.ownerLoanAffordability.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={reportingRange}
         actions={
@@ -47,7 +49,7 @@ export function OwnerLoanAffordabilityPage() {
               disabled={existingLoans.isLoading}
               leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
             >
-              Refresh Loans
+              {t('common.refresh')}
             </Button>
           </>
         }

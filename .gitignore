@@ -231,3 +231,6 @@ dist-ssr/
 .env.local
 .env.*.local
 
+# Local agent skills
+.agents/
+

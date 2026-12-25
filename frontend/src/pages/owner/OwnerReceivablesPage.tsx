@@ -5,6 +5,7 @@ import {
   RefreshCw,
   Search,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { CollectionPriorityBadge } from '../../components/financial/CollectionPriorityBadge';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import {
@@ -44,6 +45,7 @@ type SortField =
   | 'total_received'
   | 'outstanding'
   | 'oldest_unpaid_days'
+  | 'average_payment_days'
   | 'unpaid_invoice_count'
   | 'collection_priority';
 
@@ -91,6 +93,7 @@ function renderInvoiceTermsAndAge(invoice: CustomerInvoiceItem) {
 }
 
 export function OwnerReceivablesPage() {
+  const { t } = useTranslation();
   const [draftAsOf, setDraftAsOf] = useState<string>('');
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
   const [searchQuery, setSearchQuery] = useState('');
@@ -197,6 +200,11 @@ export function OwnerReceivablesPage() {
           return compareNullableNumber(a.outstanding, b.outstanding);
         case 'oldest_unpaid_days':
           return compareNullableNumber(a.oldest_unpaid_days, b.oldest_unpaid_days);
+        case 'average_payment_days':
+          return compareNullableNumber(
+            a.average_payment_days,
+            b.average_payment_days,
+          );
         case 'unpaid_invoice_count':
           return compareNullableNumber(a.unpaid_invoice_count, b.unpaid_invoice_count);
         case 'collection_priority':
@@ -214,33 +222,74 @@ export function OwnerReceivablesPage() {
     [customers],
   );
 
+  const hasInvoices = useMemo(
+    () => customers.some((c) => (c.invoices?.length ?? 0) > 0),
+    [customers],
+  );
+  const hasTotalInvoiced = useMemo(
+    () =>
+      customers.some(
+        (c) => c.total_invoiced !== null && c.total_invoiced !== undefined,
+      ),
+    [customers],
+  );
+  const hasTotalReceived = useMemo(
+    () =>
+      customers.some(
+        (c) => c.total_received !== null && c.total_received !== undefined,
+      ),
+    [customers],
+  );
+  const hasUnpaidCount = useMemo(
+    () =>
+      customers.some(
+        (c) =>
+          c.unpaid_invoice_count !== null &&
+          c.unpaid_invoice_count !== undefined,
+      ),
+    [customers],
+  );
+  const hasAvgPaymentDays = useMemo(
+    () =>
+      customers.some(
+        (c) =>
+          c.average_payment_days !== null &&
+          c.average_payment_days !== undefined,
+      ),
+    [customers],
+  );
+
   const columns: DataTableColumn<ReceivableCustomer>[] = [
-    {
-      key: 'expand',
-      header: 'Invoices',
-      width: '56px',
-      render: (row) => {
-        const isExpanded = Boolean(expandedCustomerIds[row.customer_id]);
-        return (
-          <button
-            type="button"
-            onClick={() => handleToggleExpand(row.customer_id)}
-            aria-expanded={isExpanded}
-            aria-label={`${isExpanded ? 'Collapse' : 'Expand'} invoice details for ${row.customer_name}`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
-          >
-            {isExpanded ? (
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-        );
-      },
-    },
+    ...(hasInvoices
+      ? [
+          {
+            key: 'expand',
+            header: t('receivables.colInvoices'),
+            width: '56px',
+            render: (row: ReceivableCustomer) => {
+              const isExpanded = Boolean(expandedCustomerIds[row.customer_id]);
+              return (
+                <button
+                  type="button"
+                  onClick={() => handleToggleExpand(row.customer_id)}
+                  aria-expanded={isExpanded}
+                  aria-label={`${isExpanded ? 'Collapse' : 'Expand'} invoice details for ${row.customer_name}`}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                >
+                  {isExpanded ? (
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            },
+          } satisfies DataTableColumn<ReceivableCustomer>,
+        ]
+      : []),
     {
       key: 'customer_name',
-      header: 'Customer',
+      header: t('receivables.colCustomer'),
       sortable: true,
       render: (row) => (
         <div className="min-w-[160px]">
@@ -249,27 +298,41 @@ export function OwnerReceivablesPage() {
         </div>
       ),
     },
-    {
-      key: 'total_invoiced',
-      header: 'Total Invoiced',
-      align: 'right',
-      sortable: true,
-      render: (row) => (
-        <CurrencyDisplay value={row.total_invoiced} className="text-slate-700" />
-      ),
-    },
-    {
-      key: 'total_received',
-      header: 'Cash Received',
-      align: 'right',
-      sortable: true,
-      render: (row) => (
-        <CurrencyDisplay value={row.total_received} className="text-slate-700" />
-      ),
-    },
+    ...(hasTotalInvoiced
+      ? [
+          {
+            key: 'total_invoiced',
+            header: t('receivables.colTotalInvoiced'),
+            align: 'right' as const,
+            sortable: true,
+            render: (row: ReceivableCustomer) => (
+              <CurrencyDisplay
+                value={row.total_invoiced}
+                className="text-slate-700"
+              />
+            ),
+          } satisfies DataTableColumn<ReceivableCustomer>,
+        ]
+      : []),
+    ...(hasTotalReceived
+      ? [
+          {
+            key: 'total_received',
+            header: t('receivables.colCashReceived'),
+            align: 'right' as const,
+            sortable: true,
+            render: (row: ReceivableCustomer) => (
+              <CurrencyDisplay
+                value={row.total_received}
+                className="text-slate-700"
+              />
+            ),
+          } satisfies DataTableColumn<ReceivableCustomer>,
+        ]
+      : []),
     {
       key: 'outstanding',
-      header: 'Outstanding',
+      header: t('receivables.colOutstanding'),
       align: 'right',
       sortable: true,
       render: (row) => (
@@ -281,7 +344,7 @@ export function OwnerReceivablesPage() {
     },
     {
       key: 'oldest_unpaid_days',
-      header: 'Oldest Unpaid Age',
+      header: t('receivables.colOldestAge'),
       align: 'right',
       sortable: true,
       render: (row) => (
@@ -292,20 +355,42 @@ export function OwnerReceivablesPage() {
         </span>
       ),
     },
-    {
-      key: 'unpaid_invoice_count',
-      header: 'Unpaid Invoices',
-      align: 'right',
-      sortable: true,
-      render: (row) => (
-        <span className="tabular-nums text-slate-700">
-          {row.unpaid_invoice_count ?? 'Unavailable'}
-        </span>
-      ),
-    },
+    ...(hasAvgPaymentDays
+      ? [
+          {
+            key: 'average_payment_days',
+            header: t('receivables.colAvgDays'),
+            align: 'right' as const,
+            sortable: true,
+            render: (row: ReceivableCustomer) => (
+              <span className="tabular-nums whitespace-nowrap text-slate-700">
+                {row.average_payment_days !== null &&
+                row.average_payment_days !== undefined
+                  ? `${row.average_payment_days} days`
+                  : 'Unavailable'}
+              </span>
+            ),
+          } satisfies DataTableColumn<ReceivableCustomer>,
+        ]
+      : []),
+    ...(hasUnpaidCount
+      ? [
+          {
+            key: 'unpaid_invoice_count',
+            header: t('receivables.colUnpaidCount'),
+            align: 'right' as const,
+            sortable: true,
+            render: (row: ReceivableCustomer) => (
+              <span className="tabular-nums text-slate-700">
+                {row.unpaid_invoice_count ?? 'Unavailable'}
+              </span>
+            ),
+          } satisfies DataTableColumn<ReceivableCustomer>,
+        ]
+      : []),
     {
       key: 'collection_priority',
-      header: 'Collection Priority',
+      header: t('receivables.colPriority'),
       sortable: true,
       render: (row) => (
         <CollectionPriorityBadge priority={row.collection_priority} />
@@ -313,7 +398,7 @@ export function OwnerReceivablesPage() {
     },
     {
       key: 'priority_reason',
-      header: 'Priority Reason',
+      header: t('receivables.colReason'),
       render: (row) => (
         <p className="text-xs text-slate-600 max-w-xs leading-relaxed">
           {row.priority_reason || 'Unavailable'}
@@ -398,9 +483,9 @@ export function OwnerReceivablesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Receivables & Collection Priorities"
-        description="Customer balances comparing total invoiced sales against cash received, ordered by backend collection priority."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={t('pages.ownerReceivables.title')}
+        description={t('pages.ownerReceivables.subtitle')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={reportingRange}
         actions={
@@ -422,7 +507,7 @@ export function OwnerReceivablesPage() {
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <MetricCard
-          label="Total Outstanding Receivables"
+          label={t('receivables.totalOutstanding')}
           value={receivables.data?.total_receivables}
           isCurrency
           compactCurrency
@@ -436,18 +521,18 @@ export function OwnerReceivablesPage() {
           tooltipText="Total unpaid customer balances across all open invoices. Distinct from invoiced revenue."
         />
         <MetricCard
-          label="Customers with Open Balances"
+          label={t('receivables.openCustomers')}
           value={receivables.data ? customers.length : null}
           isLoading={receivables.isLoading}
           isRestricted={receivables.isRestricted}
           helperText="Accounts tracked in Tally"
         />
         <MetricCard
-          label="High Priority Follow-Ups"
+          label={t('receivables.highPriority')}
           value={receivables.data ? highPriorityCount : null}
           isLoading={receivables.isLoading}
           isRestricted={receivables.isRestricted}
-          statusLabel={highPriorityCount > 0 ? 'Action Needed' : undefined}
+          statusLabel={highPriorityCount > 0 ? t('receivables.actionNeeded') : undefined}
           statusTone={highPriorityCount > 0 ? 'danger' : 'neutral'}
           helperText="Ranked by backend policy"
         />
@@ -458,14 +543,14 @@ export function OwnerReceivablesPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
             <Input
-              label="Search customers (client-side)"
-              placeholder="Filter by customer name or reason..."
+              label={t('receivables.searchLabel')}
+              placeholder={t('receivables.searchPlaceholder')}
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               leftAddon={<Search className="h-4 w-4" />}
             />
             <Select
-              label="Collection priority"
+              label={t('receivables.priorityLabel')}
               value={priorityFilter}
               onChange={(event) =>
                 setPriorityFilter(
@@ -485,7 +570,7 @@ export function OwnerReceivablesPage() {
             <div className="w-44">
               <Input
                 type="date"
-                label="As-of reporting date"
+                label={t('receivables.asOfLabel')}
                 value={draftAsOf}
                 onChange={(event) => handleDateChange(event.target.value)}
               />

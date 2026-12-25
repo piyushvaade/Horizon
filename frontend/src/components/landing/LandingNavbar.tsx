@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 import { trapFocusOnTab } from '../../utils/a11y';
+import { LanguageThemeControls } from '../common/LanguageThemeControls';
 import { BrandMark } from '../navigation/BrandMark';
 
 const NAV_LINKS = [
-  { label: 'Platform', href: '#platform' },
-  { label: 'For Businesses', href: '#businesses' },
-  { label: 'For Lenders', href: '#lenders' },
-  { label: 'How It Works', href: '#how-it-works' },
+  { key: 'landing.navPlatform', href: '#platform' },
+  { key: 'landing.navBusinesses', href: '#businesses' },
+  { key: 'landing.navLenders', href: '#lenders' },
+  { key: 'landing.navHowItWorks', href: '#how-it-works' },
 ] as const;
 
 export function LandingNavbar() {
+  const { t } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -64,17 +67,18 @@ export function LandingNavbar() {
               href={item.href}
               className="text-sm font-medium text-[var(--horizon-muted)] hover:text-[var(--horizon-ink)] transition-colors whitespace-nowrap"
             >
-              {item.label}
+              {t(item.key)}
             </a>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
+          <LanguageThemeControls />
           <Link
             to={ROUTES.LOGIN}
             className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--horizon-forest)] px-5 text-sm font-medium text-white hover:bg-[var(--horizon-deep)] transition-colors whitespace-nowrap"
           >
-            <span>Log in</span>
+            <span>{t('common.login')}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -132,7 +136,7 @@ export function LandingNavbar() {
                         onClick={() => setMobileOpen(false)}
                         className="block rounded-lg px-3 py-2.5 text-base font-medium text-[var(--horizon-ink)] hover:bg-[var(--horizon-ivory)] transition-colors"
                       >
-                        {item.label}
+                        {t(item.key)}
                       </a>
                     </li>
                   ))}
@@ -140,13 +144,16 @@ export function LandingNavbar() {
               </nav>
             </div>
 
-            <div className="pt-4 border-t border-[var(--horizon-border)]">
+            <div className="pt-4 border-t border-[var(--horizon-border)] space-y-3">
+              <div className="flex justify-end">
+                <LanguageThemeControls />
+              </div>
               <Link
                 to={ROUTES.LOGIN}
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--horizon-forest)] px-5 text-sm font-medium text-white hover:bg-[var(--horizon-deep)] transition-colors"
               >
-                <span>Log in</span>
+                <span>{t('common.login')}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

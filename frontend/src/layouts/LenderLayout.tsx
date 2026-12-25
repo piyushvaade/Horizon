@@ -86,8 +86,8 @@ export function LenderLayout() {
                         cn(
                           'flex items-center gap-2.5 rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition-colors',
                           isActive
-                            ? 'border-blue-800 bg-blue-50 text-blue-950'
-                            : 'border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                            ? 'border-blue-800 bg-blue-50/90 text-blue-950 font-semibold shadow-xs'
+                            : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900',
                         )
                       }
                     >

@@ -1,35 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const PROCESS_STAGES = [
   {
     step: '01',
-    title: 'Accounting data.',
-    description: 'Tally records provide structured financial information.',
+    titleKey: 'landing.how1Title',
+    descKey: 'landing.how1Desc',
   },
   {
     step: '02',
-    title: 'Financial intelligence.',
-    description: 'Business transactions are organized and analyzed.',
+    titleKey: 'landing.how2Title',
+    descKey: 'landing.how2Desc',
   },
   {
     step: '03',
-    title: 'AI-assisted insights.',
-    description: 'Questions are answered using supporting financial evidence.',
+    titleKey: 'landing.how3Title',
+    descKey: 'landing.how3Desc',
   },
   {
     step: '04',
-    title: 'Owner-controlled sharing.',
-    description: 'The business decides what information lenders can access.',
+    titleKey: 'landing.how4Title',
+    descKey: 'landing.how4Desc',
   },
   {
     step: '05',
-    title: 'Lending assessment.',
-    description:
-      'Lenders evaluate financial performance and repayment capacity.',
+    titleKey: 'landing.how5Title',
+    descKey: 'landing.how5Desc',
   },
 ] as const;
 
 export function HowItWorksSection() {
+  const { t } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -60,13 +61,13 @@ export function HowItWorksSection() {
     >
       <div className="max-w-3xl space-y-3 mb-12">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-emerald)]">
-          How Horizon Works
+          {t('landing.howEyebrow')}
         </p>
         <h2
           id="how-it-works-heading"
           className="section-heading font-semibold text-[var(--horizon-ink)]"
         >
-          From accounting data to informed decisions.
+          {t('landing.howTitle')}
         </h2>
       </div>
 
@@ -98,10 +99,10 @@ export function HowItWorksSection() {
 
             <div>
               <h3 className="text-base font-semibold text-[var(--horizon-ink)]">
-                {stage.title}
+                {t(stage.titleKey)}
               </h3>
               <p className="mt-1.5 text-sm text-[var(--horizon-muted)] leading-relaxed">
-                {stage.description}
+                {t(stage.descKey)}
               </p>
             </div>
           </li>

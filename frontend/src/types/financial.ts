@@ -79,14 +79,17 @@ export interface CustomerInvoiceItem {
 export interface ReceivableCustomer {
   customer_id: string;
   customer_name: string;
-  total_invoiced: number;
-  total_received: number;
-  outstanding: number;
-  oldest_unpaid_days: number;
-  unpaid_invoice_count: number;
+  total_invoiced: number | null;
+  total_received: number | null;
+  outstanding: number | null;
+  oldest_unpaid_days: number | null;
+  unpaid_invoice_count: number | null;
+  outstanding_amount?: number | null;
+  oldest_invoice_days?: number | null;
+  average_payment_days?: number | null;
   collection_priority: CollectionPriority;
   priority_reason: string;
-  invoices: CustomerInvoiceItem[];
+  invoices?: CustomerInvoiceItem[];
 }
 
 export interface ReceivablesData {
@@ -141,6 +144,9 @@ export interface ExistingLoansData {
   interest_paid: number;
   remaining_loan_balance: number;
   average_monthly_debt_service: number;
+  opening_balance?: number;
+  remaining_balance?: number;
+  total_existing_debt?: number;
   facilities?: ExistingLoanFacility[];
 }
 

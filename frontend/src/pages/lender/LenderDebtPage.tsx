@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { ExistingDebtSummary } from '../../components/financial/ExistingDebtSummary';
 import { LenderReportingFilterBar } from '../../components/financial/LenderReportingFilterBar';
@@ -12,6 +13,7 @@ import type { ReportingQueryParams, ResponseMetadata } from '../../types/api';
 import { formatReportingRange } from '../../utils/format';
 
 export function LenderDebtPage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
   const [assessmentMetadata, setAssessmentMetadata] =
     useState<ResponseMetadata | null>(null);
@@ -36,9 +38,9 @@ export function LenderDebtPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Debt Obligations & Serviceability Analysis"
-        description="Evaluate existing borrower debt balances, historical repayments, and pro-forma DSCR burden for the requested INR 45,00,000 facility."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderDebt.title')}
+        description={t('pages.lenderDebt.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { CollectionPriority } from '../../types/financial';
 import { Badge, type BadgeTone } from '../ui';
 
@@ -7,12 +8,6 @@ const PRIORITY_TONE: Record<CollectionPriority, BadgeTone> = {
   low: 'neutral',
 };
 
-const PRIORITY_LABEL: Record<CollectionPriority, string> = {
-  high: 'High Priority',
-  medium: 'Medium Priority',
-  low: 'Low Priority',
-};
-
 export interface CollectionPriorityBadgeProps {
   priority: CollectionPriority;
 }
@@ -20,5 +15,6 @@ export interface CollectionPriorityBadgeProps {
 export function CollectionPriorityBadge({
   priority,
 }: CollectionPriorityBadgeProps) {
-  return <Badge tone={PRIORITY_TONE[priority]}>{PRIORITY_LABEL[priority]}</Badge>;
+  const { t } = useTranslation();
+  return <Badge tone={PRIORITY_TONE[priority]}>{t(`priority.${priority}`)}</Badge>;
 }

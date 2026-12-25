@@ -1,11 +1,12 @@
 import { ArrowLeftRight, CheckCircle2, Lock, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Badge } from '../ui';
 
 const GOVERNANCE_POINTS = [
-  'Owners determine what they share.',
-  'Lenders see only authorized information.',
-  'Additional information can be requested.',
-  'Financial answers use supporting evidence.',
+  'landing.trustBullet1',
+  'landing.trustBullet2',
+  'landing.trustBullet3',
+  'landing.trustBullet4',
 ] as const;
 
 const ILLUSTRATIVE_PERMISSIONS = [
@@ -16,6 +17,7 @@ const ILLUSTRATIVE_PERMISSIONS = [
 ] as const;
 
 export function ConsentAndTrustSection() {
+  const { t } = useTranslation();
   return (
     <section
       aria-labelledby="consent-heading"
@@ -25,26 +27,26 @@ export function ConsentAndTrustSection() {
         {/* Left: Governance Pillars */}
         <div className="lg:col-span-5 space-y-5 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-forest)]">
-            Data Ownership &amp; Trust
+            {t('landing.trustEyebrow')}
           </p>
           <h2
             id="consent-heading"
             className="section-heading font-semibold text-[var(--horizon-ink)]"
           >
-            Your financial information. Your control.
+            {t('landing.trustTitleLine1')} {t('landing.trustTitleLine2')}
           </h2>
 
           <ul className="space-y-3 pt-1">
-            {GOVERNANCE_POINTS.map((point) => (
+            {GOVERNANCE_POINTS.map((key) => (
               <li
-                key={point}
+                key={key}
                 className="flex items-start gap-2.5 text-sm sm:text-base font-medium text-[var(--horizon-ink)]"
               >
                 <ShieldCheck
                   className="h-5 w-5 shrink-0 mt-0.5 text-[var(--horizon-forest)]"
                   aria-hidden="true"
                 />
-                <span>{point}</span>
+                <span>{t(key)}</span>
               </li>
             ))}
           </ul>

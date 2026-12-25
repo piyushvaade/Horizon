@@ -1,9 +1,11 @@
 import { ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 import { HeroDashboardPreview } from './HeroDashboardPreview';
 
 export function HeroSection() {
+  const { t } = useTranslation();
   return (
     <section
       aria-label="Horizon overview"
@@ -17,16 +19,14 @@ export function HeroSection() {
         <div className="hero-grid">
           <div className="min-w-0 space-y-6 horizon-reveal">
             <h1 className="hero-heading font-semibold text-[var(--horizon-ink)] max-w-[16ch]">
-              Better financial insights.
+              {t('landing.heroTitleLine1')}
               <span className="block text-[var(--horizon-forest)]">
-                Smarter lending decisions.
+                {t('landing.heroTitleLine2')}
               </span>
             </h1>
 
             <p className="fluid-body text-[var(--horizon-muted)] max-w-[54ch]">
-              Horizon transforms accounting records into actionable financial
-              intelligence, helping businesses understand their finances and
-              lenders make evidence-based decisions.
+              {t('landing.heroSubtitle')}
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1 horizon-reveal-delay-1">
@@ -34,7 +34,7 @@ export function HeroSection() {
                 to={ROUTES.LOGIN}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[var(--horizon-forest)] px-6 text-sm font-medium text-white hover:bg-[var(--horizon-deep)] transition-colors"
               >
-                <span>Get started</span>
+                <span>{t('landing.getStarted')}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
@@ -42,13 +42,12 @@ export function HeroSection() {
                 href="#platform"
                 className="inline-flex h-12 items-center justify-center rounded-lg border border-[var(--horizon-border)] bg-white/85 px-6 text-sm font-medium text-[var(--horizon-ink)] hover:bg-white transition-colors"
               >
-                Explore Horizon
+                {t('landing.exploreHorizon')}
               </a>
             </div>
 
             <p className="text-xs sm:text-sm font-medium text-[var(--horizon-muted)] pt-1 border-t border-[var(--horizon-border)] max-w-[46ch]">
-              Business intelligence and lending, connected through
-              owner-controlled data sharing.
+              {t('landing.heroFootnote')}
             </p>
           </div>
 

@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { UserRole } from '../../config/routes';
 import type {
   LoanAffordabilityAssessment,
@@ -39,10 +40,18 @@ export function LoanAssessmentResultCard({
   isStale,
   role = 'owner',
 }: LoanAssessmentResultCardProps) {
+  const { t } = useTranslation();
+  const assessmentLabelMap: Record<LoanAffordabilityAssessment, string> = {
+    comfortable: t('loanResult.comfortable'),
+    manageable_with_tight_liquidity: t('loanResult.manageable'),
+    strained: t('loanResult.strained'),
+  };
   const assessmentMeta = ASSESSMENT_META[result.assessment] ?? {
     label: result.assessment,
     tone: 'neutral' as BadgeTone,
   };
+  const assessmentLabel =
+    assessmentLabelMap[result.assessment] ?? assessmentMeta.label;
 
   const isLender = role === 'lender';
   const existingVal = result.existing_monthly_debt_service ?? 0;
@@ -53,15 +62,11 @@ export function LoanAssessmentResultCard({
 
   return (
     <Card className="space-y-5">
-      <CardHeader action={<Badge tone={assessmentMeta.tone}>{assessmentMeta.label}</Badge>}>
+      <CardHeader action={<Badge tone={assessmentMeta.tone}>{assessmentLabel}</Badge>}>
         <CardTitle>
-          {isLender
-            ? 'Pro-Forma Debt Serviceability Output'
-            : 'Backend Loan Affordability Result'}
+          {isLender ? t('loanResult.lenderTitle') : t('loanResult.ownerTitle')}
         </CardTitle>
-        <CardDescription>
-          Authoritative EMI, DSCR, and debt-service coverage returned by the backend API
-        </CardDescription>
+        <CardDescription>{t('loanResult.subtitle')}</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-5">
@@ -80,63 +85,59 @@ export function LoanAssessmentResultCard({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-600">Proposed Loan EMI</p>
+            <p className="text-xs text-slate-600">{t('loanResult.proposedEmi')}</p>
             <p className="mt-1 text-lg font-semibold text-slate-900">
               {result.new_monthly_emi !== null && result.new_monthly_emi !== undefined ? (
                 <CurrencyDisplay value={result.new_monthly_emi} />
               ) : (
-                <span className="text-sm font-medium text-slate-500">Unavailable</span>
+                <span className="text-sm font-medium text-slate-500">{t('common.unavailable')}</span>
               )}
             </p>
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-            <p className="text-xs text-slate-600">Existing Monthly Debt Service</p>
+            <p className="text-xs text-slate-600">{t('loanResult.existingService')}</p>
             <p className="mt-1 text-lg font-semibold text-slate-900">
               {result.existing_monthly_debt_service !== null &&
               result.existing_monthly_debt_service !== undefined ? (
                 <CurrencyDisplay value={result.existing_monthly_debt_service} />
               ) : (
-                <span className="text-sm font-medium text-slate-500">Unavailable</span>
+                <span className="text-sm font-medium text-slate-500">{t('common.unavailable')}</span>
               )}
             </p>
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
             <p className="text-xs text-slate-600">
-              {isLender ? 'Combined Repayment Burden' : 'Combined Monthly Repayments'}
+              {isLender ? t('loanResult.lenderCombined') : t('loanResult.ownerCombined')}
             </p>
             <p className="mt-1 text-lg font-semibold text-slate-900">
               {result.combined_monthly_debt_service !== null &&
               result.combined_monthly_debt_service !== undefined ? (
                 <CurrencyDisplay value={result.combined_monthly_debt_service} />
               ) : (
-                <span className="text-sm font-medium text-slate-500">Unavailable</span>
+                <span className="text-sm font-medium text-slate-500">{t('common.unavailable')}</span>
               )}
             </p>
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
             <p className="text-xs text-slate-600">
-              {isLender
-                ? 'Cash Flow Available for Repayments'
-                : 'Est. Monthly Cash Available'}
+              {isLender ? t('loanResult.lenderAvailable') : t('loanResult.ownerAvailable')}
             </p>
             <p className="mt-1 text-lg font-semibold text-slate-900">
               {result.estimated_monthly_cash_available !== null &&
               result.estimated_monthly_cash_available !== undefined ? (
                 <CurrencyDisplay value={result.estimated_monthly_cash_available} />
               ) : (
-                <span className="text-sm font-medium text-slate-500">Unavailable</span>
+                <span className="text-sm font-medium text-slate-500">{t('common.unavailable')}</span>
               )}
             </p>
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
             <p className="text-xs text-slate-600">
-              {isLender
-                ? 'Remaining Monthly Cash Buffer'
-                : 'Est. Remaining Monthly Cash'}
+              {isLender ? t('loanResult.lenderRemaining') : t('loanResult.ownerRemaining')}
             </p>
             <p className="mt-1 text-lg font-semibold text-slate-900">
               {result.estimated_cash_after_debt_service !== null &&
@@ -169,7 +170,7 @@ export function LoanAssessmentResultCard({
                   : 'text-xs font-medium text-teal-900'
               }
             >
-              Estimated DSCR
+              {t('loanResult.dscr')}
             </p>
             <p
               className={
@@ -254,7 +255,7 @@ export function LoanAssessmentResultCard({
         {/* Assessment Reasons */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-            Assessment Reasons
+            {t('loanResult.reasonsHeading')}
           </h3>
           {result.reasons.length === 0 ? (
             <p className="text-xs text-slate-500">
@@ -283,7 +284,7 @@ export function LoanAssessmentResultCard({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-              Assumptions &amp; Missing Information
+              {t('loanResult.assumptionsHeading')}
             </h3>
             {result.assumptions.length === 0 && result.estimated_dscr !== null ? (
               <p className="text-xs text-slate-500">No explicit assumptions returned.</p>
@@ -306,7 +307,7 @@ export function LoanAssessmentResultCard({
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-              Source References
+              {t('loanResult.sourcesHeading')}
             </h3>
             {result.sources.length === 0 ? (
               <p className="text-xs text-slate-500">No source references returned.</p>

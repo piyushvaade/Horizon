@@ -1,4 +1,5 @@
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../../utils/cn';
 import { Button } from './Button';
 
@@ -14,9 +15,11 @@ export function ErrorState({
   title = 'Unable to load data',
   message,
   onRetry,
-  retryLabel = 'Try again',
+  retryLabel,
   className,
 }: ErrorStateProps) {
+  const { t } = useTranslation();
+  const effectiveRetry = retryLabel ?? t('common.retry');
   return (
     <div
       role="alert"
@@ -42,7 +45,7 @@ export function ErrorState({
           leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
           className="shrink-0 border-red-200 text-red-900 hover:bg-red-100/70"
         >
-          {retryLabel}
+          {effectiveRetry}
         </Button>
       )}
     </div>

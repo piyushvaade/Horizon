@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../../utils/cn';
 import { Badge, type BadgeTone } from './Badge';
 import { Card } from './Card';
@@ -37,15 +38,23 @@ export function MetricCard({
   icon,
   isLoading = false,
   isRestricted = false,
-  restrictedMessage = 'Not shared for current role',
+  restrictedMessage,
   className,
 }: MetricCardProps) {
+  const { t } = useTranslation();
+  const effectiveRestricted = restrictedMessage ?? t('common.restricted');
   if (isLoading) {
     return <LoadingSkeleton variant="card" className={className} />;
   }
 
   return (
-    <Card padding="md" className={cn('flex flex-col justify-between', className)}>
+    <Card
+      padding="md"
+      className={cn(
+        'flex flex-col justify-between transition-all duration-200 hover:border-slate-300/90 hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)]',
+        className,
+      )}
+    >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="text-xs font-medium text-slate-600 truncate">
@@ -64,7 +73,10 @@ export function MetricCard({
           )}
         </div>
         {icon && (
-          <span className="text-slate-400 shrink-0" aria-hidden="true">
+          <span
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--portal-accent-soft)] text-[var(--portal-accent-ink)]"
+            aria-hidden="true"
+          >
             {icon}
           </span>
         )}
@@ -73,10 +85,10 @@ export function MetricCard({
       <div className="mt-2.5">
         {isRestricted ? (
           <p className="text-sm font-medium text-slate-500">
-            {restrictedMessage}
+            {effectiveRestricted}
           </p>
         ) : value === null || value === undefined ? (
-          <p className="text-sm font-medium text-slate-500">Unavailable</p>
+          <p className="text-sm font-medium text-slate-500">{t('common.unavailable')}</p>
         ) : isCurrency && typeof value === 'number' ? (
           <div className="text-2xl font-semibold tracking-tight text-slate-900">
             <CurrencyDisplay value={value} compact={compactCurrency} />

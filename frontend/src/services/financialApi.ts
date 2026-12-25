@@ -77,16 +77,34 @@ export function getExpenses(
 }
 
 /** A07: Customer receivables, unpaid invoice counts, and priority flags. */
-export function getReceivables(
+export async function getReceivables(
   query?: ReportingQueryParams,
   signal?: AbortSignal,
 ): Promise<ApiSuccessResponse<ReceivablesData>> {
-  return apiRequest<ReceivablesData>('/api/receivables', {
+  const response = await apiRequest<ReceivablesData>('/api/receivables', {
     method: 'GET',
     query,
     roleHeader: 'owner',
     signal,
   });
+
+  return {
+    ...response,
+    data: {
+      ...response.data,
+      customers: (response.data.customers ?? []).map((customer) => ({
+        ...customer,
+        total_invoiced: customer.total_invoiced ?? null,
+        total_received: customer.total_received ?? null,
+        outstanding: customer.outstanding ?? customer.outstanding_amount ?? null,
+        oldest_unpaid_days:
+          customer.oldest_unpaid_days ?? customer.oldest_invoice_days ?? null,
+        unpaid_invoice_count: customer.unpaid_invoice_count ?? null,
+        average_payment_days: customer.average_payment_days ?? null,
+        invoices: customer.invoices ?? [],
+      })),
+    },
+  };
 }
 
 /** A08: Supplier payables and unpaid vendor bills. */
@@ -116,17 +134,32 @@ export function getCashFlow(
 }
 
 /** A10: Existing term loans, repayments, and monthly debt service. */
-export function getExistingLoans(
+export async function getExistingLoans(
   query?: ReportingQueryParams,
   signal?: AbortSignal,
   role?: UserRole,
 ): Promise<ApiSuccessResponse<ExistingLoansData>> {
-  return apiRequest<ExistingLoansData>('/api/existing-loans', {
+  const response = await apiRequest<ExistingLoansData>('/api/existing-loans', {
     method: 'GET',
     query,
     roleHeader: role ?? 'owner',
     signal,
   });
+
+  const data = response.data;
+  return {
+    ...response,
+    data: {
+      ...data,
+      opening_loan_balance:
+        data.opening_loan_balance ?? data.opening_balance ?? 0,
+      remaining_loan_balance:
+        data.remaining_loan_balance ??
+        data.remaining_balance ??
+        data.total_existing_debt ??
+        0,
+    },
+  };
 }
 
 /** A11: Evaluate affordability for a proposed term loan via backend engine. */

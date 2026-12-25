@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Lock, RefreshCw, ShieldCheck, Users } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Bar,
   BarChart,
@@ -67,6 +68,7 @@ function ConcentrationTooltip({
 }
 
 export function LenderCustomersPage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export function LenderCustomersPage() {
   const columns: DataTableColumn<RankedCustomerRow>[] = [
     {
       key: 'rank',
-      header: 'Rank',
+      header: t('lenderCust.colRank'),
       width: '64px',
       render: (row) => (
         <span className="tabular-nums font-medium text-slate-500">
@@ -114,14 +116,14 @@ export function LenderCustomersPage() {
     },
     {
       key: 'display_name',
-      header: 'Counterparty',
+      header: t('lenderCust.colCounterparty'),
       render: (row) => (
         <span className="font-medium text-slate-900">{row.display_name}</span>
       ),
     },
     {
       key: 'revenue',
-      header: 'Revenue Contribution',
+      header: t('lenderCust.colContribution'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay value={row.revenue} className="text-slate-900" />
@@ -129,7 +131,7 @@ export function LenderCustomersPage() {
     },
     {
       key: 'revenue_share_percent',
-      header: 'Revenue Share %',
+      header: t('lenderCust.colShare'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums font-semibold text-blue-950">
@@ -142,9 +144,9 @@ export function LenderCustomersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Customer Concentration Analysis"
-        description="Top 3 customer revenue contribution and counterparty concentration risk respecting owner identity disclosure controls."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderCustomers.title')}
+        description={t('pages.lenderCustomers.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={
@@ -199,7 +201,7 @@ export function LenderCustomersPage() {
           {/* Summary Cards + Identity Sharing Status */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <MetricCard
-              label="Combined Top 3 Customer Share"
+              label={t('lenderCust.top3Share')}
               value={
                 data?.top_3_share_percent !== null &&
                 data?.top_3_share_percent !== undefined
@@ -226,7 +228,7 @@ export function LenderCustomersPage() {
             />
 
             <MetricCard
-              label="Top 3 Combined Revenue"
+              label={t('lenderCust.top3Revenue')}
               value={data ? top3CombinedRevenue : null}
               isCurrency
               compactCurrency
@@ -271,7 +273,7 @@ export function LenderCustomersPage() {
                 <div className="mt-3 pt-2.5 border-t border-slate-100">
                   <RequestAccessLink
                     category="customer_identities"
-                    label="Request Customer Identities"
+                    label={t('lenderCust.requestIdentities')}
                   />
                 </div>
               )}

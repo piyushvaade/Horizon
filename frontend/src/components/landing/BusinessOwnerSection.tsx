@@ -1,18 +1,20 @@
 import { ArrowRight, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 import { Badge } from '../ui';
 
 const OWNER_CAPABILITIES = [
-  'Track monthly revenue.',
-  'Find pending customer payments.',
-  'Understand changes in sales.',
-  'Analyze cash flow.',
-  'Evaluate loan affordability.',
-  'Control lender access.',
+  'landing.ownerBullet1',
+  'landing.ownerBullet2',
+  'landing.ownerBullet3',
+  'landing.ownerBullet4',
+  'landing.ownerBullet5',
+  'landing.ownerBullet6',
 ] as const;
 
 export function BusinessOwnerSection() {
+  const { t } = useTranslation();
   return (
     <section
       id="businesses"
@@ -23,32 +25,31 @@ export function BusinessOwnerSection() {
         {/* Text Content: First on Mobile, Right on Desktop */}
         <div className="order-1 lg:order-2 lg:col-span-5 space-y-5 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-emerald)]">
-            For Business Owners
+            {t('landing.ownerEyebrow')}
           </p>
           <h2
             id="businesses-heading"
             className="section-heading font-semibold text-[var(--horizon-ink)]"
           >
-            Understand your business.
+            {t('landing.ownerTitleLine1')}
             <span className="block text-[var(--horizon-forest)]">
-              Plan your next move.
+              {t('landing.ownerTitleLine2')}
             </span>
           </h2>
           <p className="fluid-body text-[var(--horizon-muted)] max-w-[48ch]">
-            Get a clearer view of business performance, customer payments and
-            funding opportunities without navigating complex accounting records.
+            {t('landing.ownerSubtitle')}
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-1">
-            {OWNER_CAPABILITIES.map((item) => (
+            {OWNER_CAPABILITIES.map((key) => (
               <li
-                key={item}
+                key={key}
                 className="flex items-center gap-2.5 text-sm font-medium text-[var(--horizon-ink)]"
               >
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--horizon-forest)] text-white">
                   <Check className="h-3 w-3" aria-hidden="true" />
                 </span>
-                <span>{item}</span>
+                <span>{t(key)}</span>
               </li>
             ))}
           </ul>
@@ -58,7 +59,7 @@ export function BusinessOwnerSection() {
               to={ROUTES.LOGIN}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--horizon-forest)] px-5 text-sm font-medium text-white hover:bg-[var(--horizon-deep)] transition-colors"
             >
-              <span>Explore business workspace</span>
+              <span>{t('landing.ownerCta')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

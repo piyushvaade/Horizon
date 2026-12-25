@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Clock, Info, RefreshCw, ShieldAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Bar,
   BarChart,
@@ -79,6 +80,7 @@ function getBucketNote(bucket: string): { label: string; tone: 'neutral' | 'warn
 }
 
 export function LenderPaymentRiskPage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
 
   useEffect(() => {
@@ -105,7 +107,7 @@ export function LenderPaymentRiskPage() {
   const bucketColumns: DataTableColumn<AgeingBucketItem>[] = [
     {
       key: 'bucket',
-      header: 'Invoice Age Bucket',
+      header: t('lenderRisk.colBucket'),
       render: (row) => (
         <span className="font-medium text-slate-900 whitespace-nowrap">
           {row.bucket}
@@ -114,7 +116,7 @@ export function LenderPaymentRiskPage() {
     },
     {
       key: 'amount',
-      header: 'Receivable Amount',
+      header: t('lenderRisk.colAmount'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay
@@ -125,7 +127,7 @@ export function LenderPaymentRiskPage() {
     },
     {
       key: 'share_percent',
-      header: 'Share %',
+      header: t('lenderRisk.colShare'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums text-slate-700">
@@ -135,7 +137,7 @@ export function LenderPaymentRiskPage() {
     },
     {
       key: 'invoice_count',
-      header: 'Open Invoices',
+      header: t('lenderRisk.colOpenInvoices'),
       align: 'right',
       render: (row) => (
         <span className="tabular-nums text-slate-700">
@@ -145,7 +147,7 @@ export function LenderPaymentRiskPage() {
     },
     {
       key: 'classification',
-      header: 'Age Signal',
+      header: t('lenderRisk.colSignal'),
       render: (row) => {
         const note = getBucketNote(row.bucket);
         return <Badge tone={note.tone}>{note.label}</Badge>;
@@ -156,9 +158,9 @@ export function LenderPaymentRiskPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Payment & Receivables Ageing Risk"
-        description="Receivables distribution by invoice age, average payment duration, and collection behaviour assumptions."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderPaymentRisk.title')}
+        description={t('pages.lenderPaymentRisk.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={
@@ -210,7 +212,7 @@ export function LenderPaymentRiskPage() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <MetricCard
-              label="Total Outstanding Receivables"
+              label={t('lenderRisk.totalReceivables')}
               value={data?.total_receivables}
               isCurrency
               compactCurrency
@@ -224,7 +226,7 @@ export function LenderPaymentRiskPage() {
             />
 
             <MetricCard
-              label="Average Payment Duration"
+              label={t('lenderRisk.avgDuration')}
               value={
                 data?.average_payment_days !== null &&
                 data?.average_payment_days !== undefined
@@ -237,7 +239,7 @@ export function LenderPaymentRiskPage() {
             />
 
             <MetricCard
-              label="Tracked Age Buckets"
+              label={t('lenderRisk.trackedBuckets')}
               value={data ? buckets.length : null}
               isLoading={ageing.isLoading}
               helperText="0–30, 31–60, 61–90, and 90+ days"
@@ -305,7 +307,7 @@ export function LenderPaymentRiskPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <Card>
               <CardHeader>
-                <CardTitle>Observed Payment Behaviour</CardTitle>
+                <CardTitle>{t('lenderRisk.observedBehaviour')}</CardTitle>
                 <CardDescription>
                   Backend realization findings across invoice age buckets
                 </CardDescription>
@@ -334,7 +336,7 @@ export function LenderPaymentRiskPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Assumptions &amp; Data Limitations</CardTitle>
+                <CardTitle>{t('lenderRisk.assumptionsLimits')}</CardTitle>
                 <CardDescription>
                   Boundaries on invoice age vs. buyer-specific credit terms
                 </CardDescription>

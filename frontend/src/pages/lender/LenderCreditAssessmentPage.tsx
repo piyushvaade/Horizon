@@ -11,6 +11,7 @@ import {
   RefreshCw,
   ShieldAlert,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { LenderReportingFilterBar } from '../../components/financial/LenderReportingFilterBar';
 import { RequestAccessLink } from '../../components/financial/RequestAccessLink';
@@ -76,6 +77,7 @@ const RECOMMENDATION_CONFIG: Record<
 };
 
 export function LenderCreditAssessmentPage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
 
@@ -114,9 +116,9 @@ export function LenderCreditAssessmentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Structured Credit Assessment"
-        description="Backend-evaluated underwriting recommendation, strengths, risks, required conditions, and authorized evidence scope."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderCreditAssessment.title')}
+        description={t('pages.lenderCreditAssessment.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={
@@ -222,7 +224,7 @@ export function LenderCreditAssessmentPage() {
                       before finalizing underwriting.
                     </span>
                   </div>
-                  <RequestAccessLink label="Request Missing Access" />
+                  <RequestAccessLink label={t('lenderCredit.requestMissing')} />
                 </div>
               )}
             </CardContent>
@@ -235,7 +237,7 @@ export function LenderCreditAssessmentPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <MetricCard
-                label="Annual Revenue"
+                label={t('lenderCredit.annualRevenue')}
                 value={metrics?.annual_revenue}
                 isCurrency
                 compactCurrency
@@ -254,7 +256,7 @@ export function LenderCreditAssessmentPage() {
               />
 
               <MetricCard
-                label="Estimated DSCR"
+                label={t('lenderCredit.estDscr')}
                 value={
                   restrictedSet.has('estimated_dscr') ||
                   restrictedSet.has('cash_flow_summary')
@@ -273,7 +275,7 @@ export function LenderCreditAssessmentPage() {
               />
 
               <MetricCard
-                label="Existing Debt"
+                label={t('lenderCredit.existingDebt')}
                 value={metrics?.existing_debt}
                 isCurrency
                 compactCurrency
@@ -288,7 +290,7 @@ export function LenderCreditAssessmentPage() {
               />
 
               <MetricCard
-                label="Top 3 Customer Concentration"
+                label={t('lenderCredit.top3Concentration')}
                 value={
                   metrics?.top_3_customer_share_percent !== null &&
                   metrics?.top_3_customer_share_percent !== undefined
@@ -304,7 +306,7 @@ export function LenderCreditAssessmentPage() {
               />
 
               <MetricCard
-                label="Average Payment Duration"
+                label={t('lenderCredit.avgDuration')}
                 value={
                   metrics?.average_payment_days !== null &&
                   metrics?.average_payment_days !== undefined
@@ -320,7 +322,7 @@ export function LenderCreditAssessmentPage() {
               />
 
               <MetricCard
-                label="61+ Days Aged Receivables"
+                label={t('lenderCredit.aged61Plus')}
                 value={metrics?.overdue_over_60_days_amount}
                 isCurrency
                 compactCurrency
@@ -447,7 +449,7 @@ export function LenderCreditAssessmentPage() {
             </Card>
 
             <Card>
-              <CardHeader action={<RequestAccessLink label="Request Info" />}>
+              <CardHeader action={<RequestAccessLink label={t('lenderCredit.requestInfo')} />}>
                 <CardTitle className="flex items-center gap-2">
                   <FileCheck2
                     className="h-4 w-4 text-blue-900"
@@ -500,7 +502,7 @@ export function LenderCreditAssessmentPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             <Card>
               <CardHeader>
-                <CardTitle>Calculation Assumptions</CardTitle>
+                <CardTitle>{t('lenderCredit.assumptionsTitle')}</CardTitle>
                 <CardDescription>
                   Underwriting basis and model scope disclosures
                 </CardDescription>
@@ -551,7 +553,7 @@ export function LenderCreditAssessmentPage() {
                   </button>
                 }
               >
-                <CardTitle>Authorized Source References</CardTitle>
+                <CardTitle>{t('lenderCredit.sourcesTitle')}</CardTitle>
                 <CardDescription>
                   Only disclosures permitted by the owner are cited here
                 </CardDescription>

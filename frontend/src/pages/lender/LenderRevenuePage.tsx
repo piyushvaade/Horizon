@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
 import { LenderReportingFilterBar } from '../../components/financial/LenderReportingFilterBar';
 import { MonthlyRevenueLineChart } from '../../components/financial/MonthlyRevenueLineChart';
@@ -33,6 +34,7 @@ import {
 } from '../../utils/format';
 
 export function LenderRevenuePage() {
+  const { t } = useTranslation();
   const [appliedFilter, setAppliedFilter] = useState<ReportingQueryParams>({});
 
   useEffect(() => {
@@ -71,7 +73,7 @@ export function LenderRevenuePage() {
   const monthlyColumns: DataTableColumn<MonthlySalePoint>[] = [
     {
       key: 'month',
-      header: 'Month',
+      header: t('lenderRev.colMonth'),
       render: (row) => (
         <span className="font-medium text-slate-900 whitespace-nowrap">
           {formatMonthLabel(row.month)}
@@ -80,7 +82,7 @@ export function LenderRevenuePage() {
     },
     {
       key: 'revenue',
-      header: 'Monthly Revenue',
+      header: t('lenderRev.colRevenue'),
       align: 'right',
       render: (row) => (
         <CurrencyDisplay value={row.revenue} className="text-slate-900" />
@@ -88,7 +90,7 @@ export function LenderRevenuePage() {
     },
     {
       key: 'growth_percent',
-      header: 'MoM Growth %',
+      header: t('lenderRev.colGrowth'),
       align: 'right',
       render: (row) => {
         if (row.growth_percent === null || row.growth_percent === undefined) {
@@ -109,7 +111,7 @@ export function LenderRevenuePage() {
     },
     {
       key: 'flag',
-      header: 'Signal',
+      header: t('lenderRev.colSignal'),
       render: (row) => {
         if (row.month === '2026-06' || row.month === '2026-07') {
           return <Badge tone="danger">Jun–Jul Decline</Badge>;
@@ -125,9 +127,9 @@ export function LenderRevenuePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Verified Revenue Stability"
-        description="Monthly revenue consistency, volatility dispersion, peak/trough benchmarks, and sequential contraction signals."
-        contextLabel={`${PORTAL_PROFILES.lender.label} · ${PORTAL_PROFILES.lender.userName}`}
+        title={t('pages.lenderRevenue.title')}
+        description={t('pages.lenderRevenue.subtitle')}
+        contextLabel={`${t('common.lenderPortal')} · ${PORTAL_PROFILES.lender.userName}`}
         contextTone="lender"
         reportingPeriod={reportingRange}
         actions={
@@ -180,7 +182,7 @@ export function LenderRevenuePage() {
           {/* Benchmark Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricCard
-              label="Average Monthly Revenue"
+              label={t('lenderRev.avgMonthly')}
               value={data?.average_monthly_revenue}
               isCurrency
               compactCurrency
@@ -194,7 +196,7 @@ export function LenderRevenuePage() {
             />
 
             <MetricCard
-              label="Highest Revenue Month"
+              label={t('lenderRev.highestMonth')}
               value={data?.highest_revenue_month?.revenue}
               isCurrency
               compactCurrency
@@ -208,7 +210,7 @@ export function LenderRevenuePage() {
             />
 
             <MetricCard
-              label="Lowest Revenue Month"
+              label={t('lenderRev.lowestMonth')}
               value={data?.lowest_revenue_month?.revenue}
               isCurrency
               compactCurrency
@@ -222,7 +224,7 @@ export function LenderRevenuePage() {
             />
 
             <MetricCard
-              label="Revenue Volatility"
+              label={t('lenderRev.volatility')}
               value={
                 data?.revenue_volatility_percent !== null &&
                 data?.revenue_volatility_percent !== undefined
@@ -308,7 +310,7 @@ export function LenderRevenuePage() {
 
                 <Card className="lg:col-span-4">
                   <CardHeader>
-                    <CardTitle>Supporting Financial Findings</CardTitle>
+                    <CardTitle>{t('lenderRev.findingsTitle')}</CardTitle>
                     <CardDescription>
                       Backend stability observations for underwriting
                     </CardDescription>

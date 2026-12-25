@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Calculator } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { UserRole } from '../../config/routes';
 import { assessLoanAffordability } from '../../services/financialApi';
 import { subscribeToPermissionUpdates } from '../../services/sharingApi';
@@ -45,6 +46,7 @@ export function LoanScenarioWorkbench({
   role = 'owner',
   onMetadataReceived,
 }: LoanScenarioWorkbenchProps) {
+  const { t } = useTranslation();
   const [loanAmount, setLoanAmount] = useState(DEFAULT_LOAN_AMOUNT);
   const [interestRate, setInterestRate] = useState(DEFAULT_INTEREST_RATE);
   const [tenureMonths, setTenureMonths] = useState(DEFAULT_TENURE_MONTHS);
@@ -226,19 +228,14 @@ export function LoanScenarioWorkbench({
         <CardHeader
           action={
             <Badge tone={isLender ? 'lender' : 'owner'}>
-              {isLender ? 'Underwriting Scenario' : 'Proposed Machine Loan'}
+              {isLender ? t('loanForm.lenderBadge') : t('loanForm.ownerBadge')}
             </Badge>
           }
         >
           <CardTitle>
-            {isLender
-              ? 'Stress-Test Proposed Facility'
-              : 'Evaluate New Term Loan'}
+            {isLender ? t('loanForm.lenderTitle') : t('loanForm.ownerTitle')}
           </CardTitle>
-          <CardDescription>
-            Submit proposed facility terms to compute authoritative EMI, DSCR,
-            and repayment burden via the backend.
-          </CardDescription>
+          <CardDescription>{t('loanForm.description')}</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -247,7 +244,7 @@ export function LoanScenarioWorkbench({
               type="number"
               min={1}
               step={1000}
-              label="Proposed Loan Amount (INR)"
+              label={t('loanForm.amountLabel')}
               value={loanAmount}
               error={formErrors.loanAmount}
               hint={`Default: INR 45,00,000 for moulding machine (${formattedHintAmount})`}
@@ -263,10 +260,10 @@ export function LoanScenarioWorkbench({
               min={0}
               max={100}
               step={0.1}
-              label="Annual Interest Rate (% p.a.)"
+              label={t('loanForm.rateLabel')}
               value={interestRate}
               error={formErrors.interestRate}
-              hint="Illustrative assumption: 12% p.a. (subject to credit pricing)"
+              hint={t('loanForm.rateHint')}
               onChange={(event) => {
                 setInterestRate(event.target.value);
                 setFormErrors((prev) => ({ ...prev, interestRate: undefined }));
@@ -279,10 +276,10 @@ export function LoanScenarioWorkbench({
               min={1}
               max={360}
               step={1}
-              label="Repayment Tenure (Months)"
+              label={t('loanForm.tenureLabel')}
               value={tenureMonths}
               error={formErrors.tenureMonths}
-              hint="Illustrative assumption: 60 months (5 years)"
+              hint={t('loanForm.tenureHint')}
               onChange={(event) => {
                 setTenureMonths(event.target.value);
                 setFormErrors((prev) => ({ ...prev, tenureMonths: undefined }));
@@ -291,9 +288,7 @@ export function LoanScenarioWorkbench({
             />
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-              12% p.a. and 60 months are pre-filled as illustrative assumptions
-              only. All EMI, DSCR, and serviceability outputs come directly from{' '}
-              <code>POST /api/loan-assessment</code>.
+              {t('loanForm.assumptionNote')}
             </div>
 
             <Button
@@ -304,10 +299,10 @@ export function LoanScenarioWorkbench({
               leftIcon={<Calculator className="h-4 w-4" />}
             >
               {isSubmitting
-                ? 'Calculating Serviceability...'
+                ? t('loanForm.submitting')
                 : isLender
-                  ? 'Run Debt Service Assessment'
-                  : 'Calculate Affordability'}
+                  ? t('loanForm.lenderSubmit')
+                  : t('loanForm.ownerSubmit')}
             </Button>
           </form>
         </CardContent>
@@ -356,10 +351,10 @@ export function LoanScenarioWorkbench({
                 icon={<Calculator className="h-5 w-5" aria-hidden="true" />}
                 title={
                   isLender
-                    ? 'Ready to model proposed facility obligations'
-                    : 'Ready to evaluate loan affordability'
+                    ? t('loanForm.emptyLenderTitle')
+                    : t('loanForm.emptyOwnerTitle')
                 }
-                description="Review the proposed loan amount (INR 45,00,000) and illustrative assumptions (12% p.a., 60 months), then submit to fetch backend EMI, combined repayment burden, and DSCR."
+                description={t('loanForm.emptyDesc')}
               />
             </CardContent>
           </Card>

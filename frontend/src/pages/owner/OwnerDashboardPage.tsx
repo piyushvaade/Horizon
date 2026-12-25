@@ -3,12 +3,14 @@ import {
   ArrowRight,
   BadgeIndianRupee,
   Bot,
+  Building2,
   Landmark,
   Receipt,
   RefreshCw,
   TrendingUp,
   Wallet,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { CollectionPriorityBadge } from '../../components/financial/CollectionPriorityBadge';
 import { DemoDataNotice } from '../../components/financial/DemoDataNotice';
@@ -60,6 +62,7 @@ const PRIORITY_ORDER: Record<CollectionPriority, number> = {
 };
 
 export function OwnerDashboardPage() {
+  const { t } = useTranslation();
   const fetchOverview = useCallback(
     (signal: AbortSignal) => getOverview(undefined, signal),
     [],
@@ -117,7 +120,8 @@ export function OwnerDashboardPage() {
     return [...receivables.data.customers].sort(
       (a, b) =>
         PRIORITY_ORDER[a.collection_priority] -
-          PRIORITY_ORDER[b.collection_priority] || b.outstanding - a.outstanding,
+          PRIORITY_ORDER[b.collection_priority] ||
+        (b.outstanding ?? 0) - (a.outstanding ?? 0),
     );
   }, [receivables.data]);
 
@@ -131,9 +135,9 @@ export function OwnerDashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`${businessName} — Financial Overview`}
-        description="Invoiced sales, operating costs, cash movement, and customer collection priorities from your accounting records."
-        contextLabel={`${PORTAL_PROFILES.owner.label} · ${PORTAL_PROFILES.owner.userName}`}
+        title={`${businessName} — ${t('ownerDash.titleSuffix')}`}
+        description={t('ownerDash.description')}
+        contextLabel={`${t('common.ownerPortal')} · ${PORTAL_PROFILES.owner.userName}`}
         contextTone="owner"
         reportingPeriod={reportingRange}
         actions={
@@ -146,7 +150,7 @@ export function OwnerDashboardPage() {
               disabled={anyLoading}
               leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
             >
-              Refresh
+              {t('common.refresh')}
             </Button>
           </>
         }
@@ -173,7 +177,7 @@ export function OwnerDashboardPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <MetricCard
-              label="Total Sales (Invoiced)"
+              label={t('ownerDash.totalSales')}
               value={overview.data?.total_revenue}
               isCurrency
               compactCurrency
@@ -189,7 +193,7 @@ export function OwnerDashboardPage() {
             />
 
             <MetricCard
-              label="Operating Expenses"
+              label={t('ownerDash.opex')}
               value={overview.data?.operating_expenses}
               isCurrency
               compactCurrency
@@ -204,7 +208,7 @@ export function OwnerDashboardPage() {
             />
 
             <MetricCard
-              label="Money Customers Owe"
+              label={t('ownerDash.receivables')}
               value={overview.data?.total_receivables}
               isCurrency
               compactCurrency
@@ -224,11 +228,12 @@ export function OwnerDashboardPage() {
             />
 
             <MetricCard
-              label="Money Owed to Suppliers"
+              label={t('ownerDash.payables')}
               value={overview.data?.total_payables}
               isCurrency
               compactCurrency
               isLoading={overview.isLoading}
+              icon={<Building2 className="h-4 w-4" />}
               helperText={
                 overview.data
                   ? formatIndianCurrency(overview.data.total_payables)
@@ -238,7 +243,7 @@ export function OwnerDashboardPage() {
             />
 
             <MetricCard
-              label="Available Cash"
+              label={t('ownerDash.cash')}
               value={overview.data?.cash_balance}
               isCurrency
               compactCurrency
@@ -254,7 +259,7 @@ export function OwnerDashboardPage() {
             />
 
             <MetricCard
-              label="Existing Loan Balance"
+              label={t('ownerDash.loanBalance')}
               value={overview.data?.existing_debt}
               isCurrency
               compactCurrency

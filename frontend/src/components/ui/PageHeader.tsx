@@ -71,7 +71,7 @@ export function PageHeader({
             )}
           </div>
         )}
-        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-slate-900">
           {resolvedTitle}
         </h1>
         {resolvedDescription && (

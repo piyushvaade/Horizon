@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Bot, FileText, Sparkles, User } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Badge } from '../ui';
 
 interface SampleDialogue {
@@ -23,7 +24,7 @@ const SAMPLE_DIALOGUES: readonly SampleDialogue[] = [
   {
     question: 'Who owes my business money?',
     answer:
-      'Open customer balances are grouped by total billed versus payments received, highlighting accounts awaiting settlement.',
+      'Open customer balances are grouped by total billed versus payments received so you can see which accounts still owe money.',
     highlights: [
       { label: 'Open receivables', value: '₹9.4 L (Illustrative)' },
       { label: 'Settled share', value: '74.5% collected' },
@@ -73,6 +74,7 @@ const SAMPLE_DIALOGUES: readonly SampleDialogue[] = [
 ];
 
 export function AIIntelligenceSection() {
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const active = SAMPLE_DIALOGUES[selectedIndex] ?? SAMPLE_DIALOGUES[0];
 
@@ -85,25 +87,24 @@ export function AIIntelligenceSection() {
         {/* Left: Copy + Interactive Example Questions */}
         <div className="lg:col-span-5 space-y-5 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--horizon-emerald)]">
-            AI Financial Assistant
+            {t('landing.aiEyebrow')}
           </p>
           <h2
             id="ai-intelligence-heading"
             className="section-heading font-semibold text-[var(--horizon-ink)]"
           >
-            Ask better questions.
+            {t('landing.aiTitleLine1')}
             <span className="block text-[var(--horizon-forest)]">
-              Find clearer answers.
+              {t('landing.aiTitleLine2')}
             </span>
           </h2>
           <p className="fluid-body text-[var(--horizon-muted)] max-w-[48ch]">
-            Explore financial information using an AI assistant designed to
-            explain the numbers and their sources.
+            {t('landing.aiSubtitle')}
           </p>
 
           <div className="space-y-2 pt-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-[var(--horizon-muted)]">
-              Example questions (illustrative preview)
+              {t('landing.aiSampleLabel')}
             </p>
             <div className="flex flex-wrap gap-2">
               {SAMPLE_DIALOGUES.slice(1).map((item, offsetIdx) => {

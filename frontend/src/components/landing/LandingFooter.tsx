@@ -1,16 +1,18 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../config/routes';
 import { BrandMark } from '../navigation/BrandMark';
 
 const FOOTER_LINKS = [
-  { label: 'Platform', href: '#platform', isRoute: false },
-  { label: 'For Businesses', href: '#businesses', isRoute: false },
-  { label: 'For Lenders', href: '#lenders', isRoute: false },
-  { label: 'How It Works', href: '#how-it-works', isRoute: false },
-  { label: 'Log in', href: ROUTES.LOGIN, isRoute: true },
+  { key: 'landing.navPlatform', href: '#platform', isRoute: false },
+  { key: 'landing.navBusinesses', href: '#businesses', isRoute: false },
+  { key: 'landing.navLenders', href: '#lenders', isRoute: false },
+  { key: 'landing.navHowItWorks', href: '#how-it-works', isRoute: false },
+  { key: 'common.login', href: ROUTES.LOGIN, isRoute: true },
 ] as const;
 
 export function LandingFooter() {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -21,32 +23,31 @@ export function LandingFooter() {
             <Link to={ROUTES.HOME} className="inline-flex rounded-lg">
               <BrandMark
                 tone="forest"
-                subtitle="Financial Clarity. Shared Confidence."
+                subtitle={t('landing.tagline')}
               />
             </Link>
             <p className="text-xs sm:text-sm text-[var(--horizon-muted)] leading-relaxed">
-              SME financial intelligence and evidence-based lending supported by
-              owner-controlled data sharing.
+              {t('landing.footerDesc')}
             </p>
           </div>
 
           <nav aria-label="Footer navigation">
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {FOOTER_LINKS.map((item) => (
-                <li key={item.label}>
+                <li key={item.key}>
                   {item.isRoute ? (
                     <Link
                       to={item.href}
                       className="text-sm font-medium text-[var(--horizon-forest)] hover:text-[var(--horizon-deep)] transition-colors"
                     >
-                      {item.label}
+                      {t(item.key)}
                     </Link>
                   ) : (
                     <a
                       href={item.href}
                       className="text-sm font-medium text-[var(--horizon-muted)] hover:text-[var(--horizon-ink)] transition-colors"
                     >
-                      {item.label}
+                      {t(item.key)}
                     </a>
                   )}
                 </li>

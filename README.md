@@ -1,4 +1,4 @@
-# Horizon — AI-Powered SME Financial Analysis & Lending Marketplace
+# Horizon: SME Financial Analysis & Lending Platform
 
 Horizon is a two-sided SME financial analysis and lending platform built for **Shree Ganesh Polymers** (owner: **Mr. Kulkarni**, lender: **Ms. Iyer**), evaluating a proposed **INR 45,00,000** term loan for a new moulding machine from Tally XML accounting records (`2025-12-01` to `2026-11-29`).
 
@@ -11,10 +11,10 @@ Horizon is a two-sided SME financial analysis and lending platform built for **S
 - **Frontend:** React 19, Vite 8, TypeScript (strict), Tailwind CSS, React Router, Recharts, Lucide React, Native Fetch API.
 
 ## Repository Structure
-- `backend/` — FastAPI app, SQLAlchemy ORM models, Alembic migrations, `lxml` Tally XML parser & idempotent importer, deterministic financial services, NetworkX knowledge graph, LangChain tools, LangGraph assistant, and `pytest` suite.
-- `frontend/` — React + TypeScript SPA, centralized API services (`src/services/*`), and regression tests.
-- `data/` — Supplied `shree_ganesh_polymers_tally.xml` dataset.
-- `docs/` — `API_CONTRACT.md`, `BACKEND_PLAN.md`, `DATABASE_SETUP.md`, `INTEGRATION_REPORT.md`, `TEST_REPORT.md`, and validation reports.
+- `backend/`: FastAPI app, SQLAlchemy ORM models, Alembic migrations, `lxml` Tally XML parser & idempotent importer, deterministic financial services, NetworkX knowledge graph, LangChain tools, LangGraph assistant, and `pytest` suite.
+- `frontend/`: React + TypeScript SPA, centralized API services (`src/services/*`), and regression tests.
+- `data/`: Supplied `shree_ganesh_polymers_tally.xml` dataset.
+- `docs/`: `API_CONTRACT.md`, `BACKEND_PLAN.md`, `DATABASE_SETUP.md`, `INTEGRATION_REPORT.md`, `TEST_REPORT.md`, and validation reports.
 
 ## Setup & Startup Commands
 
@@ -22,11 +22,14 @@ Horizon is a two-sided SME financial analysis and lending platform built for **S
 ```sql
 CREATE DATABASE IF NOT EXISTS horizon CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
-Copy `backend/.env.example` to `backend/.env` and fill in your local `DATABASE_URL` and `GEMINI_API_KEY`.
+Copy `backend/.env.example` to `backend/.env` and fill in your local `DATABASE_URL`, `GEMINI_API_KEY`, and `SESSION_SECRET_KEY`.
 
 ### 2. Python Environment, Migrations & XML Import
 ```powershell
-cd C:\Users\omwag\.gemini\antigravity\scratch\Horizon\backend
+cd backend
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements.txt
+.\.venv\Scripts\pip.exe install langchain-core langgraph langchain-google-genai networkx python-multipart
 .\.venv\Scripts\alembic.exe upgrade head
 .\.venv\Scripts\python.exe scripts\import_tally_xml.py ..\data\shree_ganesh_polymers_tally.xml
 ```
@@ -34,18 +37,19 @@ cd C:\Users\omwag\.gemini\antigravity\scratch\Horizon\backend
 ### 3. Start Backend & Frontend
 - **Backend (Swagger/OpenAPI at `http://127.0.0.1:8000/docs`):**
   ```powershell
-  cd C:\Users\omwag\.gemini\antigravity\scratch\Horizon\backend
+  cd backend
   .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
   ```
 - **Frontend (`http://localhost:5173`):**
+  Set `VITE_USE_MOCK_API=false` in `frontend/.env` to connect to FastAPI (or `true` for standalone mock mode), then run:
   ```powershell
-  cd C:\Users\omwag\.gemini\antigravity\scratch\Horizon\frontend
+  cd frontend
   npm install
   npm run dev
   ```
 
 ### 4. Demo Access & Tests
-- **Demo Access:** Use the login/role switcher in the UI (`POST /api/session/demo` issues server-validated `X-Horizon-Session` tokens for `owner` or `lender`).
+- **Demo Access (Real Backend Mode):** Sign in at `/login` with `kulkarni@shreeganeshpolymers.in` (owner) or `iyer@horizonlending.in` (lender) and any non-empty password. In mock mode (`VITE_USE_MOCK_API=true`), use `owner@horizon.example` / `HorizonOwnerDemo!` or `lender@horizon.example` / `HorizonLenderDemo!`.
 - **Backend Tests:** `.\.venv\Scripts\python.exe -m pytest -v` (`59 passed`).
 - **Frontend Checks:** `npm run type-check`, `npm run lint`, `npm run build`, and `$env:VITE_USE_MOCK_API='true'; npm test` (`10 passed`).
 
