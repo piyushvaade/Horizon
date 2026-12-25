@@ -16,19 +16,7 @@
 
 ### System Overview & Data Flow
 
-```mermaid
-flowchart LR
-  XML["Tally XML Export\n(shree_ganesh_polymers_tally.xml)"] --> Parser["Hardened lxml Parser\n(Decimal, signed amounts)"]
-  Parser --> MySQL["MySQL 8.x\n(Vouchers, Ledgers, Bills, Permissions)"]
-  MySQL --> KG["NetworkX MultiDiGraph\n(Provenance & Relationships)"]
-  MySQL --> FinSvc["Deterministic Services\n(revenue, receivables, operations, credit)"]
-  FinSvc --> Tools["Role-Scoped LangChain Tools"]
-  KG --> Tools
-  MySQL --> Auth["Session & Permission Gate\n(X-Horizon-Session / Cookies)"]
-  Auth --> Graph["LangGraph 8-Node StateGraph\n+ Gemini (gemini-3.5-flash-lite)"]
-  Tools --> Graph
-  Graph --> UI["React + TypeScript UI\n(Owner & Lender Portals)"]
-```
+![Horizon AI & Credit Intelligence Architecture](docs/ai-architecture.jpg)
 
 - **Stack:** Python 3.11+, FastAPI, MySQL 8.x, SQLAlchemy 2.x, Alembic, `lxml`, `networkx`, LangChain (`langchain-core`), LangGraph (`StateGraph`), and `langchain-google-genai` (Gemini).
 - **Data Model:** The Tally XML export is parsed with `lxml` using `Decimal` arithmetic and loaded idempotently into normalized MySQL tables (`vouchers`, `ledger_entries`, `bill_allocations`, `sharing_permissions`, `user_sessions`) keyed by `(business_id, file_sha256)`. A derived `networkx.MultiDiGraph` stores entity relationships and source voucher references for provenance tracing.
